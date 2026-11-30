@@ -1,0 +1,7 @@
+[
+ {"assetId":"A01","recordId":"A01","type":"音声","path":null,"description":"本人役の音声。台本は記録 A01 に収録","duration":"未制作","status":"制作待ち","alternative":"全文と模擬文字起こし"},
+ {"assetId":"P01","recordId":"P01","type":"画像","path":"/demo/p01.svg","description":"紺色のバッグと迎え時刻のメモ。写真の代替となる架空の図","dimensions":"600×800","status":"代替図版","alt":"玄関の紺色のバッグと9時30分のメモ"},
+ {"assetId":"C01","recordId":"C01","type":"動画","path":null,"description":"物音と箱を拾う手元。安全確認","duration":"約8秒予定","status":"制作待ち","alternative":"場面の台本と確認結果","poster":null},
+ {"assetId":"C02","recordId":"C02","type":"動画","path":null,"description":"予定表を手元へ寄せる場面","duration":"約12秒予定","judgmentSeconds":9,"excerpt":"4〜9秒","status":"制作待ち","alternative":"時刻を選ぶ模擬判定。動画再生ではない","poster":null},
+ {"assetId":"U01","recordId":null,"type":"動画","path":null,"description":"家族が送る玄関の動画見本","duration":"約6秒予定","status":"制作待ち","alternative":"投稿用の動画ファイルを端末から選択"}
+]

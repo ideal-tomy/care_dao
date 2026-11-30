@@ -1,0 +1,22 @@
+{
+  "households": [{"id":"Y","name":"山田家","person":"和子"},{"id":"N","name":"中村家","person":"中村さん"}],
+  "people": [{"id":"kazuko","name":"和子","household":"Y","role":"本人"},{"id":"miki","name":"美紀","household":"Y","role":"長女"},{"id":"ken","name":"健","household":"Y","role":"長男"},{"id":"nakamura","name":"中村さん","household":"N","role":"本人"},{"id":"daughter","name":"中村さんの娘","household":"N","role":"別居の娘"},{"id":"sato","name":"佐藤","role":"ケアマネジャー"},{"id":"takahashi","name":"高橋","role":"訪問職員"}],
+  "records": [
+    {"id":"V01","household":"Y","author":"takahashi","time":"前週金曜 15:10","medium":"訪問記録","text":"予定表を冷蔵庫の横に移動。和子さんから『ここの方が朝、目に入る。日曜に健が掛け直してくれたの』との話。","share":"支援チーム","purpose":"訪問支援","event":"E01"},
+    {"id":"T01","household":"Y","author":"sato","time":"月曜 09:00","medium":"チャット","text":"今週もよろしくお願いします。先週変えた予定表の場所、使ってみていかがですか？","share":"和子・美紀","purpose":"定期連絡"},
+    {"id":"A01","household":"Y","author":"kazuko","time":"月曜 09:12","medium":"音声","text":"うん、今は朝ごはんのときに見えるよ。健がね、そこならどうって。火曜日のお迎えも書いてあるよ","share":"佐藤・和子・美紀","purpose":"定期連絡","event":"E01","asset":"A01"},
+    {"id":"P01","household":"Y","author":"miki","time":"火曜 08:20","medium":"写真","text":"今日はこちらを持って出ますね","share":"佐藤","purpose":"外出の連絡","event":"E02","asset":"P01"},
+    {"id":"V02","household":"Y","author":"takahashi","time":"火曜 11:40","medium":"訪問記録","text":"迎えの前に和子さんが『朝、美紀が一緒に持ち物を確かめてくれたから、今日は慌てずに済んだ』と話された","share":"支援チーム","purpose":"訪問支援","event":"E02"},
+    {"id":"N01","household":"Y","author":"miki","time":"水曜 18:30","medium":"日記","text":"次は持ち手が長いバッグの方がよさそう。週末に母と見ておこう","share":"自分だけ","purpose":"個人メモ"},
+    {"id":"C01","household":"Y","author":"device","time":"木曜 14:22","medium":"見守り","text":"物音を確認。箱を拾う手元が映り、人物は特定できない。","share":"許可された確認担当","purpose":"安全確認","asset":"C01"},
+    {"id":"T02","household":"Y","author":"miki","time":"金曜 10:05","medium":"チャット","text":"来週も同じ曜日だと助かります。母も予定表を見て楽しみにしています","share":"佐藤","purpose":"日程調整"},
+    {"id":"N02","household":"Y","author":"kazuko","time":"土曜 16:00","medium":"日記","text":"今日は昔の歌の話をした。次に高橋さんが来たら、歌の名前を教えてあげたい","share":"佐藤","purpose":"次回訪問への引き継ぎ"},
+    {"id":"C02","household":"Y","author":"device","time":"日曜 10:15","medium":"模擬ライブ入力","text":"予定表を本人の手の届く側に寄せる手元。人物は特定できない。","share":"目的別同意のある担当者","purpose":"判定シミュレーション","event":"E03","asset":"C02"},
+    {"id":"V03","household":"Y","author":"takahashi","time":"日曜 10:15","medium":"訪問記録","text":"伺った際、健さんが『この位置で読める？』と和子さんに確かめていた","share":"支援チーム","purpose":"訪問支援","event":"E03"},
+    {"id":"M01","household":"N","author":"daughter","time":"金曜 09:30","medium":"チャット","text":"金曜日の訪問は午後でお願いします","share":"佐藤","purpose":"日程調整","unanswered":true}
+  ],
+  "events": [{"id":"E01","description":"予定表の場所を一緒に考えた"},{"id":"E02","description":"外出前に持ち物を一緒に確かめた"},{"id":"E03","description":"予定表の読みやすい位置を確かめた"}],
+  "reviews": [{"id":"G02","household":"Y","event":"E02","evidence":["P01","V02"],"person":"miki","reviewer":"sato","status":"確認待ち","reason":"写真だけでは行為者不明。本人の言葉を含む訪問記録で確認。","message":"朝、一緒に持ち物を確かめてくださったんですね。和子さんが『今日は慌てずに済んだ』と話していました。お出かけ前のひと手間、ありがとうございました。"},{"id":"H01","household":"Y","event":null,"evidence":["C01"],"person":null,"reviewer":"sato","status":"確認完了・付与なし","reason":"物音を安全確認。人物は特定できません。"}],
+  "grants": [{"id":"G01","household":"Y","event":"E01","evidence":["V01","A01"],"person":"ken","reviewer":"sato","message":"健さん、予定表の場所を一緒に考えてくださったんですね。和子さんが『朝ごはんのときに見える』と話していました。ありがとうございます。","points":1,"time":"今週 月曜","correctionOf":null}],
+  "expectations": {"initial":{"Y":1,"N":0},"G02":{"Y":2,"ken":1,"miki":1},"C02_at_9_seconds":{"Y":2},"G03":{"Y":3,"ken":2,"miki":1}}
+}

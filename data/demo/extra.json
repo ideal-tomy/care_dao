@@ -1,0 +1,11 @@
+{
+  "households": [{"id":"K","name":"小林家","person":"小林 さくら"},{"id":"S","name":"長谷川家","person":"長谷川 ひろ子"}],
+  "people": [{"id":"kobayashi","name":"小林 さくら","household":"K","role":"本人"},{"id":"kobayashi_son","name":"小林 智之","household":"K","role":"長男"},{"id":"hasegawa","name":"長谷川 ひろ子","household":"S","role":"本人"},{"id":"hasegawa_daughter","name":"長谷川 真由美","household":"S","role":"長女"}],
+  "records": [
+    {"id":"M02","household":"K","author":"kobayashi_son","time":"火曜 08:30","medium":"チャット","text":"水曜日の訪問について、玄関の呼び鈴が聞こえにくいため、到着したら電話をいただけると助かります。","share":"佐藤","purpose":"訪問の連絡","unanswered":true},
+    {"id":"M03","household":"K","author":"kobayashi_son","time":"水曜 09:00","medium":"チャット","text":"今週の薬の受け取りについても相談したいです。","share":"佐藤","purpose":"相談","unanswered":true},
+    {"id":"N03","household":"K","author":"kobayashi","time":"木曜 16:10","medium":"日記","text":"庭の花が咲いていた。次に家族が来たら一緒に見たい。","share":"自分だけ","purpose":"個人メモ"},
+    {"id":"T03","household":"S","author":"sato","time":"月曜 10:00","medium":"チャット","text":"次の訪問は予定どおりです。よろしくお願いします。","share":"家族","purpose":"訪問の連絡"}
+  ],
+  "reviews": [], "grants": []
+}
