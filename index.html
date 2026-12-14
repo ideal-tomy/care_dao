@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/release-style.css">
   <link rel="stylesheet" href="/care-history.css">
   <link rel="stylesheet" href="/stage.css">
+  <script type="module" src="/app.js"></script>
 </head>
 <body>
   <div id="app">
@@ -17,17 +18,12 @@
     </main>
   </div>
   <script>
-    const startupMessage = document.querySelector('#app p');
     if (location.protocol === 'file:') {
+      const startupMessage = document.querySelector('#app p');
       const link = document.createElement('a');
       link.href = 'http://127.0.0.1:4175/';
       link.textContent = 'むすぶケアのデモを開く';
       startupMessage.replaceChildren(link);
-    } else {
-      import('/app.js').catch(error => {
-        startupMessage.textContent = 'デモを読み込めませんでした。ページを再読み込みしてください。';
-        console.error(error);
-      });
     }
   </script>
 </body>

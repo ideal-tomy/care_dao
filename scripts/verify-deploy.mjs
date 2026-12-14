@@ -26,4 +26,5 @@ for (const file of checkTargets) {
 
 await run('node', ['verify.mjs'], 'verify.mjs');
 await run('node', ['--test', 'verify-history.mjs'], 'verify-history.mjs');
+await run('npm', ['run', 'build'], 'vite build');
 console.log('デプロイ前の静的検証に合格しました。');

@@ -8,13 +8,18 @@
     "node": ">=20"
   },
   "scripts": {
-    "start": "node server.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "vite preview --host 0.0.0.0 --port 4175",
+    "start:legacy": "node server.mjs",
     "verify": "node scripts/verify-deploy.mjs",
     "verify:color": "node verify-text-color.cjs",
     "verify:history": "node --test verify-history.mjs",
     "deploy:vercel": "vercel deploy --prod"
   },
   "devDependencies": {
-    "playwright": "^1.52.0"
+    "playwright": "^1.52.0",
+    "vite": "^6.3.5"
   }
 }

@@ -28,13 +28,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install chromium --with-deps
-      - run: npm start &
-        env:
-          PORT: 4175
-          HOST: 127.0.0.1
+      - run: npm run build
+      - run: npm run preview -- --host 127.0.0.1 --port 4175 &
       - run: |
           for i in $(seq 1 30); do
-            if curl -sf http://127.0.0.1:4175/health >/dev/null; then exit 0; fi
+            if curl -sf http://127.0.0.1:4175/ >/dev/null; then exit 0; fi
             sleep 1
           done
           exit 1

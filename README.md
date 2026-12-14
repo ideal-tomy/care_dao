@@ -1,6 +1,6 @@
 # 介護の記録とねぎらい｜デモ
 
-Node.js 20 以上で動きます。ランタイムの npm 依存は不要で、`npm start` または `node server.mjs` で起動します。既定は `0.0.0.0:4175` です。環境変数 `PORT` と `HOST` で変更できます。死活確認は `/health` です。終了は Ctrl+C。
+Node.js 20 以上。開発は **`npm run dev`**（Vite、http://127.0.0.1:4175）。本番相当は **`npm run build`** のあと **`npm run preview`** または **`npm start`**（`0.0.0.0:4175`）。従来の `node server.mjs` は `npm run start:legacy`。
 
 ## デプロイ
 
@@ -8,19 +8,20 @@ Node.js 20 以上で動きます。ランタイムの npm 依存は不要で、`
 
 ### Vercel（推奨）
 
-ビルドは不要です。ルートの `vercel.json` が SPA のルーティングと `/demo/` の配信を担います。
+[Vite](https://vite.dev) で `dist` をビルドし、静的ホストします。`vercel.json` で Framework が Vite になります。
 
-1. [Vercel](https://vercel.com) で GitHub リポジトリ `ideal-tomy/care_dao` をインポートする。
-2. Framework Preset は **Other** のまま、Build Command と Output Directory は空でよい（`vercel.json` で上書き済み）。
-3. Deploy 後、入口は `/`、体験画面は `/stage`、家族は `/family`、管理は `/admin`。
+1. [Vercel](https://vercel.com) で GitHub リポジトリ `ideal-tomy/care_dao` を接続する。
+2. 設定は自動検出でよい（Build: `npm run build`、Output: `dist`）。
+3. 公開後: `/` 入口、`/stage` 体験、`/family` 家族、`/admin` 管理。
 
-CLI から一度だけ試す場合: `npx vercel`（本番は `npx vercel --prod`）。事前に [Vercel CLI](https://vercel.com/docs/cli) でログインが必要です。
+CLI: `npx vercel`（本番は `npx vercel --prod`）。
 
 ### ローカルとその他
 
 | 方法 | 手順 |
 | --- | --- |
-| **npm** | `npm start` または `node server.mjs`（`PORT` / `HOST`、死活 `/health`） |
+| **開発** | `npm run dev` |
+| **本番プレビュー** | `npm run build` → `npm run preview` または `npm start` |
 | **Docker** | `docker build -t care-dao-demo .` → `docker run -p 4175:4175 care-dao-demo` |
 
 push 前の検証: `npm install` のあと `npm run verify`。文字色検査はサーバー起動中に `npm run verify:color`（GitHub Actions でも実行）。
