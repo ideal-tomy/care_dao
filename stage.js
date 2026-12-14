@@ -30,6 +30,13 @@ const defaultSession = () => ({
   phase: 'idle',
   notice: '',
   noticeSeen: false,
+  admin: 'judge',
+  chatSent: false,
+  rule: 'support',
+  house: 'XH01',
+  acts: {},
+  notices: [],
+  noticeId: '',
 });
 
 let noticeHold = false;
@@ -87,9 +94,49 @@ function stageStatus(state, session) {
   return 'hidden';
 }
 
+function actState(state, session, id) {
+  if (id === 'photo') {
+    const status = stageStatus(state, session);
+    if (status === 'confirmed') return 'thanks';
+    if (status === 'deferred') return 'deferred';
+    if (status === 'pending') return 'pending';
+    return 'hidden';
+  }
+  return session.acts?.[id] || 'hidden';
+}
+
 /** 送信だけでは支援は増えない。認める操作だけが付与する。 */
+export const ACTS = [
+  {id:'photo', channel:'写真', title:'千代さんと飾る写真を選んだ', detail:'飾る一枚を、千代さんと一緒に選びました。', send:'ケアマネージャーに送る'},
+  {id:'medicine', channel:'音声', title:'朝の薬の時間を声で残した', detail:'千代さんが飲みやすいよう、薬を手元に置きました。', send:'この声を報告に使う', reply:'薬を手元に置いてくださったことを受け取りました。'},
+  {id:'walk', channel:'動画', title:'好きな道の様子を動画で送った', detail:'花屋の角を、千代さんの好きな道で歩きました。動画 0:18', send:'この動画を送る', reply:'好きな道を歩けた様子を受け取りました。'},
+  {id:'return', channel:'チャット', title:'帰りの時間をチャットで伝えた', detail:'帰りは11時になると伝えました。', send:'この連絡を送る', reply:'11時、承知しました。千代さんにも伝えます。'},
+];
+
+export function actBy(id) {
+  return ACTS.find(item => item.id === id);
+}
+
 export function stageSend(session) {
-  const next = {...session, sent: true, phase: 'arrived', draft: '', selected: 'live', flash: true, tab: 'home'};
+  const acts = {...(session.acts || {}), photo:'pending'};
+  const next = {...session, sent:true, phase:'arrived', draft:'', selected:'live', flash:true, admin:'judge', acts};
+  saveStageSession(next);
+  return next;
+}
+
+export function stageOffer(session, id) {
+  const acts = {...(session.acts || {}), [id]:'pending'};
+  const next = {...session, acts, phase:'arrived', draft:'', flash:true, admin:'judge', chatSent: id==='return' || session.chatSent};
+  saveStageSession(next);
+  return next;
+}
+
+export function stageReply(session, id) {
+  const act = actBy(id);
+  const where = act?.channel === 'チャット' ? 'chat' : 'thanks';
+  const acts = {...(session.acts || {}), [id]: where === 'chat' ? 'replied' : 'thanks'};
+  const notices = [...(session.notices || []), {id, text: act?.reply || act?.title || '', where}];
+  const next = {...session, acts, notices, notice:'show', noticeSeen:false, noticeId:id, admin:'judge'};
   saveStageSession(next);
   return next;
 }
@@ -163,93 +210,80 @@ function phoneNav(ico, tab, badge) {
   </nav>`;
 }
 
-function methodPreview(session, state, esc) {
-  const title = eventTitle(state);
-  if (session.draft === 'video') {
+function methodPreview(session, esc) {
+  const act = actBy(session.draft) || actBy('photo');
+  if (act.id === 'walk') {
     return `<figure><img src="/demo/flower-shop.png" alt="住宅街の花屋"></figure>
-      <div class="stage-task-body">
-        <h3>動画で送る</h3>
-        <p class="stage-clip">動画 0:12</p>
-        <p>${esc(title)}。花屋の前を歩く様子です。</p>
-      </div>`;
+      <div class="stage-task-body"><h3>${esc(act.title)}</h3><p class="stage-clip">動画 0:18</p><p>${esc(act.detail)}</p></div>`;
   }
-  if (session.draft === 'voice') {
-    return `<div class="stage-task-body">
-      <h3>音声で送る</h3>
+  if (act.id === 'medicine') {
+    return `<div class="stage-task-body"><h3>${esc(act.title)}</h3>
       <p class="stage-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></p>
-      <p>${esc(evidenceText(state))}</p>
-    </div>`;
+      <p>${esc(act.detail)}</p></div>`;
   }
+  if (act.id === 'return') return `<div class="stage-task-body"><h3>${esc(act.title)}</h3><p>${esc(act.detail)}</p></div>`;
   return `<figure><img src="/demo/flower-shop.png" alt="住宅街の花屋"></figure>
-    <div class="stage-task-body">
-      <h3>写真で送る</h3>
-      <p>${esc(title)}。千代さんと一緒に、飾る写真を選びました。</p>
-    </div>`;
+    <div class="stage-task-body"><h3>${esc(act.title)}</h3><p>${esc(act.detail)}</p></div>`;
 }
 
-function phoneCompose(state, session, esc) {
+function phoneCompose(session, esc) {
   const sending = session.phase === 'sending';
+  const act = actBy(session.draft) || actBy('photo');
   return `<h2>送る内容</h2>
-    <article class="stage-task">${methodPreview(session, state, esc)}
+    <article class="stage-task">${methodPreview(session, esc)}
       <div class="stage-task-body">
-        <button type="button" class="stage-primary" data-stage-send ${sending ? 'disabled' : ''}>${sending ? '送っています' : 'ケアマネージャーに送る'}</button>
+        <button type="button" class="stage-primary" data-stage-send data-stage-act="${act.id}" ${sending ? 'disabled' : ''}>${sending ? '送っています' : esc(act.send)}</button>
         ${sending ? '' : '<button type="button" class="stage-secondary" data-stage-draft="">選び直す</button>'}
       </div>
     </article>`;
 }
 
 function phoneHome(state, session, esc) {
-  const status = stageStatus(state, session);
-  const title = eventTitle(state);
   const notice = session.notice === 'show' && !session.noticeSeen
-    ? `<button type="button" class="stage-notice" data-stage-open-thanks>ねぎらいが届きました<small>${esc(title)}</small></button>`
+    ? `<button type="button" class="stage-notice" data-stage-open-thanks>${session.noticeId === 'return' ? '返信が届きました' : 'ねぎらいが届きました'}<small>${esc((actBy(session.noticeId) || {}).title || eventTitle(state))}</small></button>`
     : '';
-  if (session.phase === 'sending' || (session.draft && status === 'hidden')) return phoneCompose(state, session, esc) + pastList(state, esc);
-  if (status === 'hidden') {
-    return `<h2>今日の様子を送る</h2>
-      <p>ケアマネージャーへ、写真・動画・音声のどれかで届けます。</p>
-      <div class="stage-methods">
-        <button type="button" data-stage-draft="photo">${esc('写真で送る')}<small>飾る写真</small></button>
-        <button type="button" data-stage-draft="video">${esc('動画で送る')}<small>歩く様子</small></button>
-        <button type="button" data-stage-draft="voice">${esc('音声で送る')}<small>今日の声</small></button>
-      </div>
-      ${pastList(state, esc)}`;
-  }
-  const sent = status === 'confirmed'
-    ? `<p class="stage-status sent" role="status">送りました。確認が終わりました</p>`
-    : `<p class="stage-status sent" role="status">送りました。ケアチームが確認しています</p>`;
-  return `${notice}${sent}
-    <article class="stage-task">
-      <figure><img src="/demo/flower-shop.png" alt="住宅街の花屋"></figure>
-      <div class="stage-task-body"><h3>${esc(title)}</h3><p>千代さんと一緒に、飾る写真を選びました。</p></div>
-    </article>
-    ${pastList(state, esc)}`;
+  if (session.phase === 'sending' || session.draft) return notice + phoneCompose(session, esc);
+  return `${notice}<h2>今日の世話を届ける</h2>
+    <p>ケアマネージャーが受け取りたくなる様子を、種類を選んで送ります。</p>
+    <div class="stage-methods">${ACTS.map(act => {
+      const status = actState(state, session, act.id);
+      const label = status === 'hidden' ? '未送信' : status === 'pending' ? '送りました' : status === 'replied' ? '返信が届いた' : status === 'deferred' ? '確認中' : '届きました';
+      return `<button type="button" data-stage-draft="${act.id}" ${status === 'hidden' ? '' : 'disabled'}>${act.channel}で送る<small>${esc(act.title)}</small><b>${label}</b></button>`;
+    }).join('')}</div>`;
 }
 
-function phoneDiary(state, esc) {
-  const rows = state.records
-    .filter(r => r.author === STAGE_PERSON && (r.diary || r.medium === '日記' || r.purpose === '私的な日記'))
-    .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+function phoneDiary(state, session, esc) {
+  const sending = session.phase === 'sending' && session.draft === 'medicine';
+  const status = actState(state, session, 'medicine');
+  const action = status === 'hidden'
+    ? `<button type="button" class="stage-primary" data-stage-send data-stage-act="medicine" ${sending ? 'disabled' : ''}>${sending ? '送っています' : 'この日記を報告に使う'}</button>`
+    : `<p class="stage-status sent" role="status">${status === 'thanks' ? 'ねぎらいが届きました' : '送りました。ケアチームが確認しています'}</p>`;
   return `<h2>日記</h2>
-    <p>花さんの記録を読みます。この画面では新しい日記は書けません。</p>
-    <div class="stage-list">${rows.map(r => `<article>
-      <b>${esc(r.purpose || r.medium || '日記')}</b>
-      <p>${esc(r.text || '（本文なし）')}</p>
-      <time>${esc(r.time || '')}</time>
-    </article>`).join('') || '<p>日記はまだありません。</p>'}</div>`;
+    <article class="stage-task"><div class="stage-task-body">
+      <h3>朝の薬の時間</h3>
+      <p class="stage-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></p>
+      <p>千代さんが飲みやすいよう、薬を手元に置きました。</p>
+      ${action}
+    </div></article>`;
 }
 
-function phoneChat(state, esc) {
+function phoneChat(state, session, esc) {
   const rows = state.records
     .filter(r => r.household === STAGE_HOUSEHOLD && r.medium === 'チャット' && r.share !== '自分だけ')
-    .sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+    .sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')))
+    .slice(-2);
+  const sending = session.phase === 'sending' && session.draft === 'return';
+  const sent = actState(state, session, 'return') !== 'hidden';
+  const replies = (session.notices || []).filter(item => item.where === 'chat');
   return `<h2>チャット</h2>
-    <p>ケアマネージャーとの連絡を読みます。</p>
     <div class="stage-list">${rows.map(r => `<article>
-      <b>${esc(shortName(state, r.author))}さん</b>
-      <p>${esc(r.text || '')}</p>
-      <time>${esc(r.time || '')}</time>
-    </article>`).join('') || '<p>まだ連絡はありません。</p>'}</div>`;
+      <b>${esc(shortName(state, r.author))}さん</b><p>${esc(r.text || '')}</p>
+    </article>`).join('')}
+    ${sent ? `<article class="stage-chat-mine"><b>花さん</b><p>${esc(actBy('return').detail)}</p></article>` : ''}
+    ${replies.map(item => `<article><b>橋本さん</b><p>${esc(item.text)}</p></article>`).join('')}</div>
+    ${sent ? '' : `<form class="stage-composer"><p>${esc(actBy('return').detail)}</p>
+      <button type="button" class="stage-primary" data-stage-send data-stage-act="return" ${sending ? 'disabled' : ''}>${sending ? '送っています' : 'この連絡を送る'}</button>
+    </form>`}`;
 }
 
 function phoneThanks(state, session, esc) {
@@ -262,9 +296,12 @@ function phoneThanks(state, session, esc) {
       <p>${esc(grant.message || '')}</p>
       <time>${esc(grant.time || '')}</time>
     </article>` : '';
+  const letters = (session.notices || []).filter(item => item.where === 'thanks').map(item => `<article class="stage-letter">
+      <b>橋本さんから</b><h3>${esc(actBy(item.id)?.title || '')}</h3><p>${esc(item.text)}</p>
+    </article>`).join('');
   return `<h2>ねぎらい</h2>
-    ${letter}
-    ${pastList(state, esc) || (letter ? '' : '<p>まだ届いたねぎらいはありません。</p>')}`;
+    ${letter}${letters}
+    ${pastList(state, esc) || (letter || letters ? '' : '<p>まだ届いたねぎらいはありません。</p>')}`;
 }
 
 function unreadCount(state, session) {
@@ -274,17 +311,32 @@ function unreadCount(state, session) {
 }
 
 function phoneBody(state, session, esc) {
-  if (session.tab === 'diary') return phoneDiary(state, esc);
-  if (session.tab === 'chat') return phoneChat(state, esc);
+  if (session.tab === 'diary') return phoneDiary(state, session, esc);
+  if (session.tab === 'chat') return phoneChat(state, session, esc);
   if (session.tab === 'thanks') return phoneThanks(state, session, esc);
   return phoneHome(state, session, esc);
+}
+
+function judgeHeadline(state, session) {
+  const status = stageStatus(state, session);
+  if (status === 'pending') return '届いた記録は未確認です。人が認めるまで、貢献にはなりません。';
+  const waiting = ACTS.find(act => act.id !== 'photo' && actState(state, session, act.id) === 'pending');
+  if (waiting) return `${waiting.title}は届きました。人が返すまで、スマホには届きません。`;
+  if (session.noticeId && session.noticeId !== 'photo' && ['thanks', 'replied'].includes(actState(state, session, session.noticeId))) {
+    return 'スマホへ言葉を返しました。支援の件数は変わっていません。';
+  }
+  if (status === 'confirmed') return '千代さんの言葉で確認できたので、花さんに届いた。';
+  if (status === 'deferred') return '今回は見送りました。花さんの写真は、まだ貢献になっていません。';
+  const answered = ACTS.find(act => act.id !== 'photo' && ['thanks', 'replied'].includes(actState(state, session, act.id)));
+  if (answered) return 'スマホへ言葉を返しました。支援の件数は変わっていません。';
+  return '今の制度では、花さんが千代さんと選んだ写真は、まだ誰の貢献にもなっていない。';
 }
 
 function ledgerRows(state, esc) {
   return [...state.grants]
     .filter(g => !g.private && g.points > 0)
     .sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')))
-    .slice(0, 8)
+    .slice(0, 4)
     .map(g => {
       const title = state.events.find(e => e.id === g.event)?.description || g.title || kindOf(g);
       return `<button type="button" class="stage-log-row" data-stage-select="ledger" aria-current="false">
@@ -310,6 +362,80 @@ function liveRow(state, session, esc) {
     <span class="event">${esc(eventTitle(state))}</span></span>
     <span class="state ${cls}">${label}</span>
   </button>`;
+}
+
+function chatRow(session, esc) {
+  if (!session.chatSent) return '';
+  return `<div class="stage-log-row static">
+    <time>いま</time>
+    <span><span class="who">${esc('花さん')}</span>
+    <span class="event">チャットの連絡</span></span>
+    <span class="state skip">連絡</span>
+  </div>
+  <p class="stage-chat-note">連絡は届きました。支援の対象にはしません。</p>`;
+}
+
+function adminHouse(state, session, esc) {
+  const current = session.house || STAGE_HOUSEHOLD;
+  const houses = state.households.map(h =>
+    `<button type="button" data-stage-house="${esc(h.id)}" ${h.id === current ? 'aria-pressed="true"' : ''}>${esc(h.name)}</button>`).join('');
+  const members = state.people.filter(p => p.household === current && p.role === '家族').slice(0, 6);
+  const rows = members.map(p => {
+    const support = state.grants.filter(g => g.person === p.id && g.points > 0 && kindOf(g) === '支援').length;
+    return `<tr><th scope="row">${esc(shortName(state, p.id))}さん</th><td>${esc(p.relationship || p.role || '')}</td><td>${support}</td></tr>`;
+  }).join('');
+  return `<div class="stage-admin-body">
+    <h2>世帯</h2>
+    <div class="stage-houses">${houses}</div>
+    <table class="stage-members"><thead><tr><th>名前</th><th>続柄</th><th>支援</th></tr></thead><tbody>${rows}</tbody></table>
+  </div>`;
+}
+
+function adminRules(session) {
+  const report = session.rule === 'report';
+  return `<div class="stage-admin-body">
+    <h2>ルール</h2>
+    <p>森家の拡大鏡です。同じ記録で比べます。履歴は変わりません。</p>
+    <div class="stage-rule-choices">
+      <button type="button" data-stage-rule="support" ${session.rule === 'support' ? 'aria-pressed="true"' : ''}>確認できた支援だけを届ける</button>
+      <button type="button" data-stage-rule="report" ${report ? 'aria-pressed="true"' : ''}>置き場所を伝えたことも報告に含める</button>
+    </div>
+    <dl class="stage-rule-result">
+      <div><dt>玲奈さんの報告</dt><dd>${report ? '1件追加の見込み' : '今回の加算なし'}</dd></div>
+      <div><dt>置いた人</dt><dd>未確認のまま</dd></div>
+    </dl>
+  </div>`;
+}
+
+function adminJudge(state, session, esc) {
+  const cards = ACTS.map(act => {
+    const status = actState(state, session, act.id);
+    if (status === 'hidden') return '';
+    const label = status === 'pending' ? '未確認' : status === 'deferred' ? '見送り' : status === 'replied' ? '返信済み' : '届いた';
+    const cls = status === 'pending' ? 'pending' : status === 'deferred' ? 'skip' : 'done';
+    const actions = status !== 'pending' ? '' : act.id === 'photo'
+      ? `<div class="stage-actions"><button type="button" class="approve" data-stage-approve>支援として認める</button><button type="button" class="defer" data-stage-defer>見送る</button></div>`
+      : act.channel === 'チャット'
+        ? `<div class="stage-actions"><button type="button" class="approve" data-stage-reply="${act.id}">チャットで返す</button><button type="button" class="defer" data-stage-skip="${act.id}">支援にはしない</button></div>`
+        : `<div class="stage-actions"><button type="button" class="approve" data-stage-reply="${act.id}">ねぎらいを届ける</button><button type="button" class="defer" data-stage-skip="${act.id}">見送る</button></div>`;
+    return `<article class="stage-case ${session.flash && status === 'pending' ? 'fresh' : ''}">
+      <button type="button" class="stage-log-row" data-stage-select="${act.id}">
+        <time>いま</time>
+        <span><span class="who">${esc(honor(state, STAGE_PERSON))}</span><span class="event">${esc(act.title)}</span></span>
+        <span class="state ${cls}">${label}</span>
+      </button>
+      <p>${esc(act.detail)}</p>
+      ${act.id === 'photo' && status === 'pending' ? `<p>根拠　${esc(evidenceText(state))}</p><p class="stage-review-note">ルールに基づく見本で、自動では決まりません。認めると支援が1件増えます。</p>` : ''}
+      ${act.id !== 'photo' && status === 'pending' ? '<p class="stage-review-note">言葉や返信はスマホに届きます。支援の件数は増えません。</p>' : ''}
+      ${actions}
+    </article>`;
+  }).join('');
+  return `<div class="stage-admin-body">
+    <h2>${esc(judgeHeadline(state, session))}</h2>
+    <p class="stage-count">支援 ${supportCount(state)}件</p>
+    ${cards || '<p>家族のスマホから世話が届くと、ここに判断が出ます。</p>'}
+    <div class="stage-log">${ledgerRows(state, esc)}</div>
+  </div>`;
 }
 
 function reviewPanel(state, session, esc) {
@@ -351,8 +477,11 @@ export function renderStage(state, {esc, ico}) {
   }
   const badge = unreadCount(state, session);
   const clock = new Intl.DateTimeFormat('ja-JP', {hour: '2-digit', minute: '2-digit', hour12: false}).format(new Date());
-  const live = liveRow(state, session, esc);
-  const ledger = ledgerRows(state, esc);
+  const adminView = session.admin === 'house' ? adminHouse(state, session, esc)
+    : session.admin === 'rules' ? adminRules(session)
+    : adminJudge(state, session, esc);
+  const adminNav = [['judge', 'いまの判断'], ['house', '世帯'], ['rules', 'ルール']].map(([id, label]) =>
+    `<button type="button" data-stage-admin="${id}" ${session.admin === id ? 'aria-current="page"' : ''}>${label}</button>`).join('');
   return `<div class="stage-page" data-pane="${esc(session.pane)}">
     <div class="stage-bar">
       <a data-link href="/">← 入口へ</a>
@@ -378,17 +507,13 @@ export function renderStage(state, {esc, ico}) {
           <div class="stage-device-home" aria-hidden="true"></div>
         </div>
       </div>
-      <section class="stage-admin" aria-label="届いた記録">
-        <header>
-          <h2>届いた記録</h2>
-          <p>支援 ${supportCount(state)}件</p>
-        </header>
-        <div class="stage-log">
-          ${live || ''}
-          ${ledger || '<p class="stage-empty">まだ付与された記録はありません。</p>'}
-        </div>
-        ${reviewPanel(state, session, esc)}
-      </section>
+      <div class="stage-pc" aria-label="ケアチームのパソコン">
+        <div class="stage-pc-bar"><span class="stage-pc-dots" aria-hidden="true"></span><span>むすぶケア　ケアチーム</span></div>
+        <section class="stage-pc-screen" aria-label="ケアチームの管理">
+          <nav class="stage-admin-nav" aria-label="管理のメニュー">${adminNav}</nav>
+          ${adminView}
+        </section>
+      </div>
     </div>
   </div>`;
 }

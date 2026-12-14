@@ -1,6 +1,10 @@
 /* 左右同時の体験画面 */
 .stage-page {
-  min-height: 100dvh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   background: #eef2f6;
   color: var(--text-body);
   line-break: strict;
@@ -37,28 +41,35 @@
 
 .stage-layout {
   display: grid;
-  grid-template-columns: minmax(440px, 2fr) minmax(0, 3fr);
-  gap: 20px;
-  align-items: start;
-  padding: 16px 20px 28px;
-  max-width: 1440px;
-  margin: 0 auto;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: stretch;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 8px 8px 8px 4px;
+  width: 100%;
 }
 
 .stage-phone-col {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
+  align-items: center;
   min-width: 0;
+  min-height: 0;
+  height: 100%;
 }
 
 .stage-device {
-  width: 414px;
-  max-width: 100%;
+  width: 390px;
+  height: min(744px, 100%);
+  max-height: 100%;
+  flex: none;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 12px 12px 14px;
-  border-radius: 40px;
+  padding: 10px 10px 12px;
+  border-radius: 36px;
   background: #172d43;
   color: var(--text-on-dark);
 }
@@ -75,15 +86,15 @@
 }
 
 .stage-screen {
-  width: 390px;
-  max-width: 100%;
-  min-height: min(680px, calc(100dvh - 160px));
+  width: 100%;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   margin: 0 auto;
   background: #f4f7fb;
   color: var(--text-body);
-  border-radius: 28px;
+  border-radius: 26px;
   overflow: hidden;
 }
 
@@ -458,12 +469,206 @@
   height: 22px;
 }
 
-.stage-admin {
+.stage-pc {
+  height: 100%;
+  min-height: 0;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 12px;
+  border-radius: 16px;
+  background: #172d43;
+  color: var(--text-on-dark);
+}
+
+.stage-pc-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  padding: 0 6px 8px;
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--text-on-dark);
+}
+
+.stage-pc-dots {
+  width: 52px;
+  height: 12px;
+  background:
+    radial-gradient(circle at 6px 6px, var(--text-on-dark) 5px, transparent 5.5px),
+    radial-gradient(circle at 26px 6px, var(--text-on-dark) 5px, transparent 5.5px),
+    radial-gradient(circle at 46px 6px, var(--text-on-dark) 5px, transparent 5.5px);
+}
+
+.stage-methods button b {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-body);
+}
+
+.stage-methods button:disabled {
+  border-style: dashed;
+  color: var(--text-body);
+}
+
+.stage-pc-screen {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 16px 20px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text-body);
+}
+
+.stage-case {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid #d7dee8;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.stage-case h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: var(--text-body);
+}
+
+.stage-case p { margin: 0 0 8px; }
+
+.stage-admin-nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex: none;
+}
+
+.stage-admin-nav button {
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #9bb0a5;
+  background: #fff;
+  color: var(--text-body);
+  font-weight: 750;
+  width: auto;
+}
+
+.stage-admin-nav button[aria-current=page] {
+  background: var(--text-action);
+  border-color: var(--text-action);
+  color: var(--text-on-dark);
+}
+
+.stage-admin-body {
+  min-height: 0;
+}
+
+.stage-admin-body h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--text-body);
+}
+
+.stage-count {
+  margin: 0 0 8px;
+  font-weight: 800;
+  color: var(--text-body);
+}
+
+.stage-log-row.static {
+  cursor: default;
+}
+
+.stage-chat-note,
+.stage-admin-body > p {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.stage-houses,
+.stage-rule-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.stage-houses button,
+.stage-rule-choices button {
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  width: auto;
+  border-radius: 10px;
+  border: 1px solid #9bb0a5;
+  background: #fff;
+  color: var(--text-body);
+  font-weight: 750;
+}
+
+.stage-houses button[aria-pressed=true],
+.stage-rule-choices button[aria-pressed=true] {
+  background: var(--text-action);
+  border-color: var(--text-action);
+  color: var(--text-on-dark);
+}
+
+.stage-members {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-body);
+}
+
+.stage-members th,
+.stage-members td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #e4ebf2;
+  text-align: left;
+  font-weight: 700;
+}
+
+.stage-rule-result {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.stage-rule-result dt {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-action);
+}
+
+.stage-rule-result dd {
+  margin: 2px 0 0;
+  font-size: 16px;
+  color: var(--text-body);
+}
+
+.stage-composer {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 14px;
   background: #fff;
   border: 1px solid #d7dee8;
-  border-radius: 16px;
-  padding: 18px 20px 20px;
+}
+
+.stage-composer p {
+  margin: 0 0 8px;
+}
+
+.stage-chat-mine {
+  background: #e7f2ec;
 }
 
 .stage-admin > header {
@@ -494,19 +699,19 @@
 
 .stage-log-row {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) auto;
-  gap: 10px;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 8px;
   align-items: baseline;
   width: 100%;
   margin: 0;
-  padding: 12px 10px;
+  padding: 6px 8px;
   border: 0;
   border-bottom: 1px solid #e4ebf2;
   border-radius: 0;
   background: transparent;
   color: var(--text-body);
   text-align: left;
-  min-height: 48px;
+  min-height: 40px;
   font: inherit;
 }
 
@@ -561,8 +766,8 @@
 
 .stage-review dl {
   display: grid;
-  gap: 10px;
-  margin: 0 0 14px;
+  gap: 6px;
+  margin: 0 0 8px;
 }
 
 .stage-review dt {
@@ -660,23 +865,30 @@
     display: flex;
   }
 
-  .stage-page[data-pane=phone] .stage-admin,
+  .stage-page[data-pane=phone] .stage-pc,
   .stage-page[data-pane=admin] .stage-phone-col {
     display: none;
   }
 
+  .stage-layout {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+  }
+
   .stage-device {
-    width: min(414px, 100%);
+    width: min(390px, 100%);
+    height: min(744px, 100%);
   }
 
   .stage-screen {
     width: 100%;
-    min-height: calc(100dvh - 220px);
+    min-height: 0;
     border-radius: 24px;
   }
 
-  .stage-admin {
-    min-height: calc(100dvh - 140px);
+  .stage-pc {
+    height: 100%;
+    min-height: 0;
   }
 
   .stage-log-row {

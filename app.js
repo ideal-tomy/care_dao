@@ -3,7 +3,7 @@ import {familyFollow,results} from './care-views.js';
 import { addGrant, contributionPages, kinds, quantity, keyOf, kindOf } from './contributions.js';
 import { CARE20, importCare20 } from './care20.js';
 import {
-  loadStageSession, saveStageSession, renderStage, stageSend, stageDefer, stageApprove, holdNotice, releaseNoticeHold, STAGE_PERSON,
+  loadStageSession, saveStageSession, renderStage, stageSend, stageOffer, stageReply, stageDefer, stageApprove, holdNotice, releaseNoticeHold, STAGE_PERSON,
 } from './stage.js';
 
 const seed = await fetch('/data/demo/seed.json').then(r=>r.json());
@@ -512,21 +512,83 @@ document.addEventListener('click', async e => {
     render();
     return;
   }
+  if (e.target.closest('[data-stage-chat]')) {
+    const session = loadStageSession();
+    if (session.chatSent) return;
+    session.draft = 'return';
+    session.phase = 'sending';
+    session.tab = 'chat';
+    saveStageSession(session);
+    render();
+    window.setTimeout(() => {
+      if (route() !== '/stage') return;
+      stageOffer(loadStageSession(), 'return');
+      render();
+    }, 500);
+    return;
+  }
+  const reply = e.target.closest('[data-stage-reply]');
+  if (reply) {
+    const id = reply.dataset.stageReply;
+    window.setTimeout(() => {
+      if (route() !== '/stage') return;
+      const next = stageReply(loadStageSession(), id);
+      if (window.matchMedia('(max-width: 1099px)').matches) next.pane = 'phone';
+      saveStageSession(next);
+      render();
+    }, 400);
+    return;
+  }
+  const skip = e.target.closest('[data-stage-skip]');
+  if (skip) {
+    const session = loadStageSession();
+    session.acts = {...(session.acts || {}), [skip.dataset.stageSkip]: 'deferred'};
+    saveStageSession(session);
+    render();
+    return;
+  }
+  const adminTab = e.target.closest('[data-stage-admin]');
+  if (adminTab) {
+    const session = loadStageSession();
+    session.admin = adminTab.dataset.stageAdmin;
+    saveStageSession(session);
+    render();
+    return;
+  }
+  const house = e.target.closest('[data-stage-house]');
+  if (house) {
+    const session = loadStageSession();
+    session.house = house.dataset.stageHouse;
+    saveStageSession(session);
+    render();
+    return;
+  }
+  const rule = e.target.closest('[data-stage-rule]');
+  if (rule) {
+    const session = loadStageSession();
+    session.rule = rule.dataset.stageRule;
+    saveStageSession(session);
+    render();
+    return;
+  }
   if (e.target.closest('[data-stage-send]')) {
+    const button = e.target.closest('[data-stage-send]');
+    const id = button.dataset.stageAct || loadStageSession().draft || 'photo';
     const session = loadStageSession();
     session.phase = 'sending';
+    session.draft = id;
     session.pane = 'phone';
     saveStageSession(session);
     render();
     window.setTimeout(() => {
       if (route() !== '/stage') return;
-      stageSend(loadStageSession());
+      if (id === 'photo') stageSend(loadStageSession());
+      else stageOffer(loadStageSession(), id);
       render();
       if (window.matchMedia('(max-width: 1099px)').matches) {
         window.setTimeout(() => {
           if (route() !== '/stage') return;
           const next = loadStageSession();
-          if (!next.sent) return;
           next.pane = 'admin';
           saveStageSession(next);
           render();
@@ -555,6 +617,7 @@ document.addEventListener('click', async e => {
     session.selected = 'live';
     session.tab = 'home';
     session.notice = 'wait';
+    session.noticeId = 'photo';
     session.noticeSeen = false;
     holdNotice();
     saveStageSession(session);
