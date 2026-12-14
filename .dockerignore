@@ -1,0 +1,7 @@
+node_modules
+.git
+.github
+docs/visit-checks
+docs/ui-completion
+*.md
+!README.md

@@ -1,0 +1,43 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run verify
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install chromium --with-deps
+      - run: npm start &
+        env:
+          PORT: 4175
+          HOST: 127.0.0.1
+      - run: |
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:4175/health >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - run: node verify-text-color.cjs
+        env:
+          CARE_DAO_URL: http://127.0.0.1:4175

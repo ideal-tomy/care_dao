@@ -1,6 +1,21 @@
 # 介護の記録とねぎらい｜デモ
 
-Node.js がインストールされた環境で、このフォルダーから `node server.mjs` を実行し、http://localhost:4175 を開きます。追加パッケージや外部 API は不要です。終了は Ctrl+C。検証は `node verify.mjs`。
+Node.js 20 以上で動きます。ランタイムの npm 依存は不要で、`npm start` または `node server.mjs` で起動します。既定は `0.0.0.0:4175` です。環境変数 `PORT` と `HOST` で変更できます。死活確認は `/health` です。終了は Ctrl+C。
+
+## デプロイ
+
+このリポジトリは静的ファイルと `server.mjs` だけで配信できます。本番は**デモ用**であり、認証や個人情報の保護はありません。公開は説明・体験用途に限ってください。
+
+| 方法 | 手順 |
+| --- | --- |
+| **npm** | `npm start`（`PORT` をホスティング側が渡す想定） |
+| **Docker** | `docker build -t care-dao-demo .` → `docker run -p 4175:4175 care-dao-demo` |
+| **Render** | リポジトリを接続し、ルートの `render.yaml`（Docker）を読み込む |
+| **任意の PaaS** | ビルド不要。起動コマンド `node server.mjs`、ヘルスチェック `/health` |
+
+push 前の検証: `npm install` のあと `npm run verify`（構文・台帳・履歴テスト）。ブラウザ込みの文字色検査はサーバー起動中に `npm run verify:color`（CI では GitHub Actions の `verify` ワークフローが Chromium で実行）。
+
+ローカルで従来どおり `node verify.mjs` だけでも台帳整合性を確認できます。
 
 データは同一ブラウザの localStorage に保存し、別タブにも反映します。異なるブラウザ・端末間は同期しません。管理画面の「デモを初期化」で投稿を含むデモ状態を削除し、初期データに戻せます。
 

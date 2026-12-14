@@ -1,0 +1,19 @@
+{
+  "name": "care-dao-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "むすぶケア｜介護の記録とねぎらい（DAO貢献可視化デモ）",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "verify": "node scripts/verify-deploy.mjs",
+    "verify:color": "node verify-text-color.cjs",
+    "verify:history": "node --test verify-history.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.52.0"
+  }
+}

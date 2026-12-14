@@ -111,7 +111,8 @@ function inspectText(allowed) {
 
 async function verify() {
   const violations = scanSources();
-  const browser = await chromium.launch({channel:process.env.CARE_DAO_BROWSER || 'msedge'});
+  const launchOpts = process.env.CARE_DAO_BROWSER ? {channel: process.env.CARE_DAO_BROWSER} : {};
+  const browser = await chromium.launch(launchOpts);
   const reports = [];
   try {
     const fixture = await browser.newPage();
