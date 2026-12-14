@@ -1,0 +1,1466 @@
+{
+  "scenarioId": "extended-care20",
+  "timezone": "Asia/Tokyo",
+  "period": [
+    "2026-11-23",
+    "2026-11-29"
+  ],
+  "households": [
+    {
+      "id": "XH01",
+      "name": "小川家",
+      "recipientId": "XB01"
+    },
+    {
+      "id": "XH02",
+      "name": "藤田家",
+      "recipientId": "XB02"
+    },
+    {
+      "id": "XH03",
+      "name": "森家",
+      "recipientId": "XB03"
+    },
+    {
+      "id": "XH04",
+      "name": "石井家",
+      "recipientId": "XB04"
+    },
+    {
+      "id": "XH05",
+      "name": "吉田家",
+      "recipientId": "XB05"
+    }
+  ],
+  "people": [
+    {
+      "id": "XB01",
+      "householdId": "XH01",
+      "name": "小川 千代",
+      "role": "本人"
+    },
+    {
+      "id": "XF01",
+      "householdId": "XH01",
+      "name": "小川 理恵",
+      "role": "家族",
+      "relationship": "長女",
+      "residence": "同居"
+    },
+    {
+      "id": "XF02",
+      "householdId": "XH01",
+      "name": "小川 直人",
+      "role": "家族",
+      "relationship": "長男",
+      "residence": "別居"
+    },
+    {
+      "id": "XF03",
+      "householdId": "XH01",
+      "name": "小川 花",
+      "role": "家族",
+      "relationship": "孫",
+      "residence": "別居"
+    },
+    {
+      "id": "XF04",
+      "householdId": "XH01",
+      "name": "小川 修二",
+      "role": "家族",
+      "relationship": "次男",
+      "residence": "別居"
+    },
+    {
+      "id": "XB02",
+      "householdId": "XH02",
+      "name": "藤田 清",
+      "role": "本人"
+    },
+    {
+      "id": "XF05",
+      "householdId": "XH02",
+      "name": "藤田 陽子",
+      "role": "家族",
+      "relationship": "妻",
+      "residence": "同居"
+    },
+    {
+      "id": "XF06",
+      "householdId": "XH02",
+      "name": "藤田 航",
+      "role": "家族",
+      "relationship": "長男",
+      "residence": "別居"
+    },
+    {
+      "id": "XF07",
+      "householdId": "XH02",
+      "name": "藤田 咲",
+      "role": "家族",
+      "relationship": "孫",
+      "residence": "別居"
+    },
+    {
+      "id": "XF08",
+      "householdId": "XH02",
+      "name": "藤田 真央",
+      "role": "家族",
+      "relationship": "次女",
+      "residence": "別居"
+    },
+    {
+      "id": "XB03",
+      "householdId": "XH03",
+      "name": "森 文子",
+      "role": "本人"
+    },
+    {
+      "id": "XF09",
+      "householdId": "XH03",
+      "name": "森 香織",
+      "role": "家族",
+      "relationship": "長女",
+      "residence": "同居"
+    },
+    {
+      "id": "XF10",
+      "householdId": "XH03",
+      "name": "森 洋平",
+      "role": "家族",
+      "relationship": "長男",
+      "residence": "別居"
+    },
+    {
+      "id": "XF11",
+      "householdId": "XH03",
+      "name": "森 玲奈",
+      "role": "家族",
+      "relationship": "孫",
+      "residence": "別居"
+    },
+    {
+      "id": "XF12",
+      "householdId": "XH03",
+      "name": "森 良介",
+      "role": "家族",
+      "relationship": "次男",
+      "residence": "別居"
+    },
+    {
+      "id": "XB04",
+      "householdId": "XH04",
+      "name": "石井 徹",
+      "role": "本人"
+    },
+    {
+      "id": "XF13",
+      "householdId": "XH04",
+      "name": "石井 恵",
+      "role": "家族",
+      "relationship": "妻",
+      "residence": "同居"
+    },
+    {
+      "id": "XF14",
+      "householdId": "XH04",
+      "name": "石井 紗季",
+      "role": "家族",
+      "relationship": "長女",
+      "residence": "別居"
+    },
+    {
+      "id": "XF15",
+      "householdId": "XH04",
+      "name": "石井 亮",
+      "role": "家族",
+      "relationship": "長男",
+      "residence": "別居"
+    },
+    {
+      "id": "XF16",
+      "householdId": "XH04",
+      "name": "石井 悠",
+      "role": "家族",
+      "relationship": "孫",
+      "residence": "別居"
+    },
+    {
+      "id": "XB05",
+      "householdId": "XH05",
+      "name": "吉田 澄江",
+      "role": "本人"
+    },
+    {
+      "id": "XF17",
+      "householdId": "XH05",
+      "name": "吉田 麻衣",
+      "role": "家族",
+      "relationship": "次女",
+      "residence": "同居"
+    },
+    {
+      "id": "XF18",
+      "householdId": "XH05",
+      "name": "吉田 聡",
+      "role": "家族",
+      "relationship": "長男",
+      "residence": "別居"
+    },
+    {
+      "id": "XF19",
+      "householdId": "XH05",
+      "name": "吉田 遥",
+      "role": "家族",
+      "relationship": "孫",
+      "residence": "別居"
+    },
+    {
+      "id": "XF20",
+      "householdId": "XH05",
+      "name": "吉田 信一",
+      "role": "家族",
+      "relationship": "弟",
+      "residence": "別居"
+    },
+    {
+      "id": "XS01",
+      "role": "ケアマネージャー",
+      "name": "橋本 優"
+    },
+    {
+      "id": "XS02",
+      "role": "訪問職員",
+      "name": "岡田 文"
+    }
+  ],
+  "records": [
+    {
+      "id": "XR001",
+      "householdId": "XH01",
+      "authorId": "XS02",
+      "at": "2026-11-23T10:00:00+09:00",
+      "medium": "訪問記録",
+      "text": "千代さん「理恵が横で上着のボタンを一緒に確かめてくれたの」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR002",
+      "householdId": "XH01",
+      "authorId": "XS02",
+      "at": "2026-11-24T10:01:00+09:00",
+      "medium": "訪問記録",
+      "text": "迎えが遅れると聞いた理恵さんが、千代さんに新しい時刻を伝えているのを確認。",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR003",
+      "householdId": "XH01",
+      "authorId": "XS02",
+      "at": "2026-11-26T10:02:00+09:00",
+      "medium": "訪問記録",
+      "text": "千代さん「木曜の落語、理恵が局を合わせてくれてね。最初から聞けたよ」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR004",
+      "householdId": "XH01",
+      "authorId": "XS02",
+      "at": "2026-11-28T10:03:00+09:00",
+      "medium": "訪問記録",
+      "text": "千代さん「理恵と角の花屋まで。帰りは私が好きな道を選んだよ」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR005",
+      "householdId": "XH01",
+      "authorId": "XS02",
+      "at": "2026-11-24T10:04:00+09:00",
+      "medium": "訪問記録",
+      "text": "千代さん「直人が送迎の予約を取ってくれた。帰りの時間も決まったよ」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR006",
+      "householdId": "XH01",
+      "authorId": "XF02",
+      "at": "2026-11-24T10:05:00+09:00",
+      "medium": "チャット",
+      "text": "帰りは11時の便が取れました。",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR007",
+      "householdId": "XH01",
+      "authorId": "XS02",
+      "at": "2026-11-27T10:06:00+09:00",
+      "medium": "訪問記録",
+      "text": "千代さん「直人が図書館に電話してくれて、あの本、続きを読めるの」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR008",
+      "householdId": "XH01",
+      "authorId": "XS02",
+      "at": "2026-11-25T10:07:00+09:00",
+      "medium": "訪問記録",
+      "text": "千代さん「花が写真を大きくして、二人で飾る一枚を選んだよ」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR009",
+      "householdId": "XH01",
+      "authorId": "XF04",
+      "at": "2026-11-23T10:08:00+09:00",
+      "medium": "チャット",
+      "text": "修二「今週は出張で訪問も手配も担当できません。次の当番は来週です」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR010",
+      "householdId": "XH02",
+      "authorId": "XS02",
+      "at": "2026-11-23T10:09:00+09:00",
+      "medium": "訪問記録",
+      "text": "清さん「陽子が右側に湯のみを置いてくれると、自分で取れるよ」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR011",
+      "householdId": "XH02",
+      "authorId": "XS02",
+      "at": "2026-11-25T10:10:00+09:00",
+      "medium": "訪問記録",
+      "text": "清さん「陽子が見出しを読んでくれたから、聞きたい記事を自分で選べたよ」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR012",
+      "householdId": "XH02",
+      "authorId": "XS02",
+      "at": "2026-11-28T10:11:00+09:00",
+      "medium": "訪問記録",
+      "text": "清さん「陽子が椅子を窓辺へ運んでくれて、今年の菊がよく見えた」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR013",
+      "householdId": "XH02",
+      "authorId": "XS02",
+      "at": "2026-11-24T10:12:00+09:00",
+      "medium": "訪問記録",
+      "text": "清さん「航が配達を午後に変えてくれた。午前の外出に間に合ったよ」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR014",
+      "householdId": "XH02",
+      "authorId": "XF07",
+      "at": "2026-11-27T10:13:00+09:00",
+      "medium": "チャット",
+      "text": "咲「来週の訪問は木曜でしょうか。予定を教えてください」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR015",
+      "householdId": "XH02",
+      "authorId": "XF08",
+      "at": "2026-11-26T10:14:00+09:00",
+      "medium": "音声",
+      "text": "真央「次に会うとき、お父さんに菊の名前を聞きたい」",
+      "audience": "自分だけ",
+      "purpose": "私的な日記",
+      "assetId": "XA015"
+    },
+    {
+      "id": "XR016",
+      "householdId": "XH03",
+      "authorId": "XS02",
+      "at": "2026-11-23T10:15:00+09:00",
+      "medium": "訪問記録",
+      "text": "文子さん「香織が二枚だけ出してくれたから、着たい色を自分で選んだの」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR017",
+      "householdId": "XH03",
+      "authorId": "XS02",
+      "at": "2026-11-25T10:16:00+09:00",
+      "medium": "訪問記録",
+      "text": "文子さん「香織が昔の友達に電話をつないでくれて、声が聞けたわ」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR018",
+      "householdId": "XH03",
+      "authorId": "XS02",
+      "at": "2026-11-28T10:17:00+09:00",
+      "medium": "訪問記録",
+      "text": "帰宅時、香織さんが文子さんの希望を聞き、玄関の椅子を寄せる場面に立ち会った。",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR019",
+      "householdId": "XH03",
+      "authorId": "XS02",
+      "at": "2026-11-24T10:18:00+09:00",
+      "medium": "訪問記録",
+      "text": "文子さん「時計が止まってね。洋平が電池を替えてくれたから、迎えの時間が分かるわ」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR020",
+      "householdId": "XH03",
+      "authorId": "XS02",
+      "at": "2026-11-27T10:19:00+09:00",
+      "medium": "訪問記録",
+      "text": "文子さん「洋平が電話で一緒に買う物を決めてくれて、頼み忘れがなかったよ」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR021",
+      "householdId": "XH03",
+      "authorId": "XF11",
+      "at": "2026-11-26T10:20:00+09:00",
+      "medium": "写真",
+      "text": "卓上に拡大鏡が置かれた写真。玲奈の添え文「次の訪問時はこちらにあります」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有",
+      "assetId": "XA021"
+    },
+    {
+      "id": "XR022",
+      "householdId": "XH03",
+      "authorId": "XF12",
+      "at": "2026-11-29T10:21:00+09:00",
+      "medium": "チャット",
+      "text": "良介「今週は担当から外れています。今日は姉に頼みました」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR023",
+      "householdId": "XH04",
+      "authorId": "XS02",
+      "at": "2026-11-23T10:22:00+09:00",
+      "medium": "訪問記録",
+      "text": "徹さん「恵が椅子の向きを変えてくれて、庭を見ながら食べられたよ」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR024",
+      "householdId": "XH04",
+      "authorId": "XS02",
+      "at": "2026-11-26T10:23:00+09:00",
+      "medium": "訪問記録",
+      "text": "徹さん「恵が駒を並べてくれた。久しぶりに一局、最後まで指せたよ」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR025",
+      "householdId": "XH04",
+      "authorId": "XB04",
+      "at": "2026-11-27T10:24:00+09:00",
+      "medium": "音声",
+      "text": "徹さん「紗季がいつものお店に電話してくれたよ。来週行けるって」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有",
+      "assetId": "XA025"
+    },
+    {
+      "id": "XR026",
+      "householdId": "XH04",
+      "authorId": "XS02",
+      "at": "2026-11-25T10:25:00+09:00",
+      "medium": "訪問記録",
+      "text": "徹さん「亮と封筒を一つずつ分けたから、返事を書くものが分かったよ」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR027",
+      "householdId": "XH04",
+      "authorId": "XF16",
+      "at": "2026-11-28T10:26:00+09:00",
+      "medium": "チャット",
+      "text": "悠「帰省は来月です。今週の見守り当番は入っていません」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR028",
+      "householdId": "XH05",
+      "authorId": "XS02",
+      "at": "2026-11-23T10:27:00+09:00",
+      "medium": "訪問記録",
+      "text": "澄江さん「麻衣が近所の道を二つ描いてくれたから、公園の方を選んだの」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR029",
+      "householdId": "XH05",
+      "authorId": "XS02",
+      "at": "2026-11-24T10:28:00+09:00",
+      "medium": "訪問記録",
+      "text": "澄江さん「麻衣が孫からの写真を広げてくれて、制服の名札まで見えたよ」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR030",
+      "householdId": "XH05",
+      "authorId": "XS02",
+      "at": "2026-11-27T10:29:00+09:00",
+      "medium": "訪問記録",
+      "text": "訪問時、麻衣さんが澄江さんの希望を聞き、来客用の椅子を向かい合わせに置いた。",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR031",
+      "householdId": "XH05",
+      "authorId": "XS02",
+      "at": "2026-11-26T10:30:00+09:00",
+      "medium": "訪問記録",
+      "text": "澄江さん「聡が聞き逃した番組を持ってきてくれた。寝る前に聴けたよ」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR032",
+      "householdId": "XH05",
+      "authorId": "XF19",
+      "at": "2026-11-27T10:31:00+09:00",
+      "medium": "チャット",
+      "text": "遥「土曜の午後に寄る予定です。決まったら連絡します」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    },
+    {
+      "id": "XR033",
+      "householdId": "XH05",
+      "authorId": "XF20",
+      "at": "2026-11-29T10:32:00+09:00",
+      "medium": "チャット",
+      "text": "信一「今週の付き添いはありません。次は12月に伺います」",
+      "audience": "ケアチーム",
+      "purpose": "生活の共有"
+    }
+  ],
+  "events": [
+    {
+      "id": "XE001",
+      "householdId": "XH01",
+      "title": "朝の支度",
+      "recordIds": [
+        "XR001"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE002",
+      "householdId": "XH01",
+      "title": "迎えの連絡",
+      "recordIds": [
+        "XR002"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE003",
+      "householdId": "XH01",
+      "title": "ラジオの選局",
+      "recordIds": [
+        "XR003"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE004",
+      "householdId": "XH01",
+      "title": "散歩の付き添い",
+      "recordIds": [
+        "XR004"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE005",
+      "householdId": "XH01",
+      "title": "送迎車の手配",
+      "recordIds": [
+        "XR005",
+        "XR006"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE006",
+      "householdId": "XH01",
+      "title": "図書の延長",
+      "recordIds": [
+        "XR007"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE007",
+      "householdId": "XH01",
+      "title": "写真を選ぶ",
+      "recordIds": [
+        "XR008"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE008",
+      "householdId": "XH01",
+      "title": "今週の分担",
+      "recordIds": [
+        "XR009"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE009",
+      "householdId": "XH02",
+      "title": "湯のみの置き場所",
+      "recordIds": [
+        "XR010"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE010",
+      "householdId": "XH02",
+      "title": "新聞を読む時間",
+      "recordIds": [
+        "XR011"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE011",
+      "householdId": "XH02",
+      "title": "庭の鉢を見る",
+      "recordIds": [
+        "XR012"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE012",
+      "householdId": "XH02",
+      "title": "配達時間の変更",
+      "recordIds": [
+        "XR013"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE013",
+      "householdId": "XH02",
+      "title": "日程の質問",
+      "recordIds": [
+        "XR014"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE014",
+      "householdId": "XH02",
+      "title": "週末の覚え書き",
+      "recordIds": [
+        "XR015"
+      ],
+      "visibility": "private"
+    },
+    {
+      "id": "XE015",
+      "householdId": "XH03",
+      "title": "選びやすい服の配置",
+      "recordIds": [
+        "XR016"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE016",
+      "householdId": "XH03",
+      "title": "話し相手への橋渡し",
+      "recordIds": [
+        "XR017"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE017",
+      "householdId": "XH03",
+      "title": "外出先での休憩",
+      "recordIds": [
+        "XR018"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE018",
+      "householdId": "XH03",
+      "title": "時計の電池交換",
+      "recordIds": [
+        "XR019"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE019",
+      "householdId": "XH03",
+      "title": "買い物リストの相談",
+      "recordIds": [
+        "XR020"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE020",
+      "householdId": "XH03",
+      "title": "机の上の拡大鏡",
+      "recordIds": [
+        "XR021"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE021",
+      "householdId": "XH03",
+      "title": "当番の交代連絡",
+      "recordIds": [
+        "XR022"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE022",
+      "householdId": "XH04",
+      "title": "朝食の席",
+      "recordIds": [
+        "XR023"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE023",
+      "householdId": "XH04",
+      "title": "将棋の相手",
+      "recordIds": [
+        "XR024"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE024",
+      "householdId": "XH04",
+      "title": "理髪店の予約",
+      "recordIds": [
+        "XR025"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE025",
+      "householdId": "XH04",
+      "title": "郵便物を整理",
+      "recordIds": [
+        "XR026"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE026",
+      "householdId": "XH04",
+      "title": "家族向け連絡",
+      "recordIds": [
+        "XR027"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE027",
+      "householdId": "XH05",
+      "title": "散歩先を選ぶ",
+      "recordIds": [
+        "XR028"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE028",
+      "householdId": "XH05",
+      "title": "写真の文字を拡大",
+      "recordIds": [
+        "XR029"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE029",
+      "householdId": "XH05",
+      "title": "来客の準備",
+      "recordIds": [
+        "XR030"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE030",
+      "householdId": "XH05",
+      "title": "ラジオの録音を届ける",
+      "recordIds": [
+        "XR031"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE031",
+      "householdId": "XH05",
+      "title": "帰省日の返信",
+      "recordIds": [
+        "XR032"
+      ],
+      "visibility": "shared"
+    },
+    {
+      "id": "XE032",
+      "householdId": "XH05",
+      "title": "訪問のない週",
+      "recordIds": [
+        "XR033"
+      ],
+      "visibility": "shared"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "XC001",
+      "eventId": "XE001",
+      "actorId": "XF01",
+      "evidenceIds": [
+        "XR001"
+      ],
+      "status": "発行済み",
+      "reason": "千代さん「理恵が横で上着のボタンを一緒に確かめてくれたの」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC002",
+      "eventId": "XE002",
+      "actorId": "XF01",
+      "evidenceIds": [
+        "XR002"
+      ],
+      "status": "発行済み",
+      "reason": "迎えが遅れると聞いた理恵さんが、千代さんに新しい時刻を伝えているのを確認。",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC003",
+      "eventId": "XE003",
+      "actorId": "XF01",
+      "evidenceIds": [
+        "XR003"
+      ],
+      "status": "発行済み",
+      "reason": "千代さん「木曜の落語、理恵が局を合わせてくれてね。最初から聞けたよ」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC004",
+      "eventId": "XE004",
+      "actorId": "XF01",
+      "evidenceIds": [
+        "XR004"
+      ],
+      "status": "発行済み",
+      "reason": "千代さん「理恵と角の花屋まで。帰りは私が好きな道を選んだよ」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC005",
+      "eventId": "XE005",
+      "actorId": "XF02",
+      "evidenceIds": [
+        "XR005",
+        "XR006"
+      ],
+      "status": "発行済み",
+      "reason": "千代さん「直人が送迎の予約を取ってくれた。帰りの時間も決まったよ」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC006",
+      "eventId": "XE006",
+      "actorId": "XF02",
+      "evidenceIds": [
+        "XR007"
+      ],
+      "status": "発行済み",
+      "reason": "千代さん「直人が図書館に電話してくれて、あの本、続きを読めるの」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC007",
+      "eventId": "XE007",
+      "actorId": "XF03",
+      "evidenceIds": [
+        "XR008"
+      ],
+      "status": "確認待ち",
+      "reason": "千代さん「花が写真を大きくして、二人で飾る一枚を選んだよ」",
+      "reviewerId": null
+    },
+    {
+      "id": "XC008",
+      "eventId": "XE009",
+      "actorId": "XF05",
+      "evidenceIds": [
+        "XR010"
+      ],
+      "status": "発行済み",
+      "reason": "清さん「陽子が右側に湯のみを置いてくれると、自分で取れるよ」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC009",
+      "eventId": "XE010",
+      "actorId": "XF05",
+      "evidenceIds": [
+        "XR011"
+      ],
+      "status": "発行済み",
+      "reason": "清さん「陽子が見出しを読んでくれたから、聞きたい記事を自分で選べたよ」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC010",
+      "eventId": "XE011",
+      "actorId": "XF05",
+      "evidenceIds": [
+        "XR012"
+      ],
+      "status": "発行済み",
+      "reason": "清さん「陽子が椅子を窓辺へ運んでくれて、今年の菊がよく見えた」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC011",
+      "eventId": "XE012",
+      "actorId": "XF06",
+      "evidenceIds": [
+        "XR013"
+      ],
+      "status": "発行済み",
+      "reason": "清さん「航が配達を午後に変えてくれた。午前の外出に間に合ったよ」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC012",
+      "eventId": "XE015",
+      "actorId": "XF09",
+      "evidenceIds": [
+        "XR016"
+      ],
+      "status": "発行済み",
+      "reason": "文子さん「香織が二枚だけ出してくれたから、着たい色を自分で選んだの」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC013",
+      "eventId": "XE016",
+      "actorId": "XF09",
+      "evidenceIds": [
+        "XR017"
+      ],
+      "status": "発行済み",
+      "reason": "文子さん「香織が昔の友達に電話をつないでくれて、声が聞けたわ」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC014",
+      "eventId": "XE017",
+      "actorId": "XF09",
+      "evidenceIds": [
+        "XR018"
+      ],
+      "status": "発行済み",
+      "reason": "帰宅時、香織さんが文子さんの希望を聞き、玄関の椅子を寄せる場面に立ち会った。",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC015",
+      "eventId": "XE018",
+      "actorId": "XF10",
+      "evidenceIds": [
+        "XR019"
+      ],
+      "status": "発行済み",
+      "reason": "文子さん「時計が止まってね。洋平が電池を替えてくれたから、迎えの時間が分かるわ」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC016",
+      "eventId": "XE019",
+      "actorId": "XF10",
+      "evidenceIds": [
+        "XR020"
+      ],
+      "status": "発行済み",
+      "reason": "文子さん「洋平が電話で一緒に買う物を決めてくれて、頼み忘れがなかったよ」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC017",
+      "eventId": "XE020",
+      "actorId": null,
+      "evidenceIds": [
+        "XR021"
+      ],
+      "status": "保留",
+      "reason": "卓上に拡大鏡が置かれた写真。玲奈の添え文「次の訪問時はこちらにあります」",
+      "reviewerId": null
+    },
+    {
+      "id": "XC018",
+      "eventId": "XE022",
+      "actorId": "XF13",
+      "evidenceIds": [
+        "XR023"
+      ],
+      "status": "発行済み",
+      "reason": "徹さん「恵が椅子の向きを変えてくれて、庭を見ながら食べられたよ」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC019",
+      "eventId": "XE023",
+      "actorId": "XF13",
+      "evidenceIds": [
+        "XR024"
+      ],
+      "status": "発行済み",
+      "reason": "徹さん「恵が駒を並べてくれた。久しぶりに一局、最後まで指せたよ」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC020",
+      "eventId": "XE024",
+      "actorId": "XF14",
+      "evidenceIds": [
+        "XR025"
+      ],
+      "status": "発行済み",
+      "reason": "徹さん「紗季がいつものお店に電話してくれたよ。来週行けるって」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC021",
+      "eventId": "XE025",
+      "actorId": "XF15",
+      "evidenceIds": [
+        "XR026"
+      ],
+      "status": "発行済み",
+      "reason": "徹さん「亮と封筒を一つずつ分けたから、返事を書くものが分かったよ」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC022",
+      "eventId": "XE027",
+      "actorId": "XF17",
+      "evidenceIds": [
+        "XR028"
+      ],
+      "status": "発行済み",
+      "reason": "澄江さん「麻衣が近所の道を二つ描いてくれたから、公園の方を選んだの」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC023",
+      "eventId": "XE028",
+      "actorId": "XF17",
+      "evidenceIds": [
+        "XR029"
+      ],
+      "status": "発行済み",
+      "reason": "澄江さん「麻衣が孫からの写真を広げてくれて、制服の名札まで見えたよ」",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC024",
+      "eventId": "XE029",
+      "actorId": "XF17",
+      "evidenceIds": [
+        "XR030"
+      ],
+      "status": "発行済み",
+      "reason": "訪問時、麻衣さんが澄江さんの希望を聞き、来客用の椅子を向かい合わせに置いた。",
+      "reviewerId": "XS01"
+    },
+    {
+      "id": "XC025",
+      "eventId": "XE030",
+      "actorId": "XF18",
+      "evidenceIds": [
+        "XR031"
+      ],
+      "status": "発行済み",
+      "reason": "澄江さん「聡が聞き逃した番組を持ってきてくれた。寝る前に聴けたよ」",
+      "reviewerId": "XS01"
+    }
+  ],
+  "grants": [
+    {
+      "id": "XG001",
+      "eventId": "XE001",
+      "candidateId": "XC001",
+      "recipientId": "XF01",
+      "evidenceIds": [
+        "XR001"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-23T17:00:00+09:00",
+      "points": 1,
+      "message": "出かける前、千代さんが自分のペースで支度できるよう待ってくださったんですね。",
+      "corrects": null
+    },
+    {
+      "id": "XG002",
+      "eventId": "XE002",
+      "candidateId": "XC002",
+      "recipientId": "XF01",
+      "evidenceIds": [
+        "XR002"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-24T17:00:00+09:00",
+      "points": 1,
+      "message": "迎えの変更をすぐ伝えてくださり、千代さんも居間でゆっくり待てました。",
+      "corrects": null
+    },
+    {
+      "id": "XG003",
+      "eventId": "XE003",
+      "candidateId": "XC003",
+      "recipientId": "XF01",
+      "evidenceIds": [
+        "XR003"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-26T17:00:00+09:00",
+      "points": 1,
+      "message": "好きな番組の始まりに間に合いましたね。選局のお手伝い、ありがとうございます。",
+      "corrects": null
+    },
+    {
+      "id": "XG004",
+      "eventId": "XE004",
+      "candidateId": "XC004",
+      "recipientId": "XF01",
+      "evidenceIds": [
+        "XR004"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-28T17:00:00+09:00",
+      "points": 1,
+      "message": "千代さんが選んだ道を一緒に歩いてくださったこと、うれしそうに話していました。",
+      "corrects": null
+    },
+    {
+      "id": "XG005",
+      "eventId": "XE005",
+      "candidateId": "XC005",
+      "recipientId": "XF02",
+      "evidenceIds": [
+        "XR005",
+        "XR006"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-24T17:00:00+09:00",
+      "points": 1,
+      "message": "行き帰りの手配、ありがとうございます。",
+      "corrects": null
+    },
+    {
+      "id": "XG006",
+      "eventId": "XE006",
+      "candidateId": "XC006",
+      "recipientId": "XF02",
+      "evidenceIds": [
+        "XR007"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-27T17:00:00+09:00",
+      "points": 1,
+      "message": "読みかけの本を最後まで楽しめるよう手配してくださったんですね。",
+      "corrects": null
+    },
+    {
+      "id": "XG007",
+      "eventId": "XE009",
+      "candidateId": "XC008",
+      "recipientId": "XF05",
+      "evidenceIds": [
+        "XR010"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-23T17:00:00+09:00",
+      "points": 1,
+      "message": "清さんが手に取りやすい場所を一緒に見つけてくださり、ありがとうございます。",
+      "corrects": null
+    },
+    {
+      "id": "XG008",
+      "eventId": "XE010",
+      "candidateId": "XC009",
+      "recipientId": "XF05",
+      "evidenceIds": [
+        "XR011"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-25T17:00:00+09:00",
+      "points": 1,
+      "message": "清さんが記事を選ぶ楽しみを支えてくださったんですね。",
+      "corrects": null
+    },
+    {
+      "id": "XG009",
+      "eventId": "XE011",
+      "candidateId": "XC010",
+      "recipientId": "XF05",
+      "evidenceIds": [
+        "XR012"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-28T17:00:00+09:00",
+      "points": 1,
+      "message": "窓辺で菊を楽しめたと伺いました。椅子を用意してくださりありがとうございます。",
+      "corrects": null
+    },
+    {
+      "id": "XG010",
+      "eventId": "XE012",
+      "candidateId": "XC011",
+      "recipientId": "XF06",
+      "evidenceIds": [
+        "XR013"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-24T17:00:00+09:00",
+      "points": 1,
+      "message": "配達時間を調整していただき、予定どおり外出できました。",
+      "corrects": null
+    },
+    {
+      "id": "XG011",
+      "eventId": "XE015",
+      "candidateId": "XC012",
+      "recipientId": "XF09",
+      "evidenceIds": [
+        "XR016"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-23T17:00:00+09:00",
+      "points": 1,
+      "message": "どちらの服にするか、文子さんがご自分で選べるよう準備してくださったんですね。",
+      "corrects": null
+    },
+    {
+      "id": "XG012",
+      "eventId": "XE016",
+      "candidateId": "XC013",
+      "recipientId": "XF09",
+      "evidenceIds": [
+        "XR017"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-25T17:00:00+09:00",
+      "points": 1,
+      "message": "久しぶりにお友達と話せたこと、とても喜んでいました。",
+      "corrects": null
+    },
+    {
+      "id": "XG013",
+      "eventId": "XE017",
+      "candidateId": "XC014",
+      "recipientId": "XF09",
+      "evidenceIds": [
+        "XR018"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-28T17:00:00+09:00",
+      "points": 1,
+      "message": "帰ってすぐ座れるよう、声を聞いて椅子を寄せてくださりありがとうございます。",
+      "corrects": null
+    },
+    {
+      "id": "XG014",
+      "eventId": "XE018",
+      "candidateId": "XC015",
+      "recipientId": "XF10",
+      "evidenceIds": [
+        "XR019"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-24T17:00:00+09:00",
+      "points": 1,
+      "message": "いつもの時計で時間を確かめられるようにしてくださったんですね。",
+      "corrects": null
+    },
+    {
+      "id": "XG015",
+      "eventId": "XE019",
+      "candidateId": "XC016",
+      "recipientId": "XF10",
+      "evidenceIds": [
+        "XR020"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-27T17:00:00+09:00",
+      "points": 1,
+      "message": "離れていても一品ずつ希望を聞いてくださり、ありがとうございました。",
+      "corrects": null
+    },
+    {
+      "id": "XG016",
+      "eventId": "XE022",
+      "candidateId": "XC018",
+      "recipientId": "XF13",
+      "evidenceIds": [
+        "XR023"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-23T17:00:00+09:00",
+      "points": 1,
+      "message": "庭を眺める朝の楽しみを大切にしてくださったんですね。",
+      "corrects": null
+    },
+    {
+      "id": "XG017",
+      "eventId": "XE023",
+      "candidateId": "XC019",
+      "recipientId": "XF13",
+      "evidenceIds": [
+        "XR024"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-26T17:00:00+09:00",
+      "points": 1,
+      "message": "一緒に指した将棋の話を楽しそうにしてくださいました。",
+      "corrects": null
+    },
+    {
+      "id": "XG018",
+      "eventId": "XE024",
+      "candidateId": "XC020",
+      "recipientId": "XF14",
+      "evidenceIds": [
+        "XR025"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-27T17:00:00+09:00",
+      "points": 1,
+      "message": "いつものお店へ行けるよう予約してくださってありがとうございます。",
+      "corrects": null
+    },
+    {
+      "id": "XG019",
+      "eventId": "XE025",
+      "candidateId": "XC021",
+      "recipientId": "XF15",
+      "evidenceIds": [
+        "XR026"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-25T17:00:00+09:00",
+      "points": 1,
+      "message": "徹さんがご自身で返事を決められるよう、一緒に整理してくださったんですね。",
+      "corrects": null
+    },
+    {
+      "id": "XG020",
+      "eventId": "XE027",
+      "candidateId": "XC022",
+      "recipientId": "XF17",
+      "evidenceIds": [
+        "XR028"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-23T17:00:00+09:00",
+      "points": 1,
+      "message": "澄江さんが行きたい道を選べるようにしてくださったんですね。",
+      "corrects": null
+    },
+    {
+      "id": "XG021",
+      "eventId": "XE028",
+      "candidateId": "XC023",
+      "recipientId": "XF17",
+      "evidenceIds": [
+        "XR029"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-24T17:00:00+09:00",
+      "points": 1,
+      "message": "お孫さんの写真を一緒にゆっくり楽しめたと聞きました。",
+      "corrects": null
+    },
+    {
+      "id": "XG022",
+      "eventId": "XE029",
+      "candidateId": "XC024",
+      "recipientId": "XF17",
+      "evidenceIds": [
+        "XR030"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-27T17:00:00+09:00",
+      "points": 1,
+      "message": "お友達と顔を見て話せるよう席を整えてくださり、ありがとうございます。",
+      "corrects": null
+    },
+    {
+      "id": "XG023",
+      "eventId": "XE030",
+      "candidateId": "XC025",
+      "recipientId": "XF18",
+      "evidenceIds": [
+        "XR031"
+      ],
+      "confirmedBy": "XS01",
+      "at": "2026-11-26T17:00:00+09:00",
+      "points": 1,
+      "message": "楽しみにしていた番組を届けてくださったんですね。",
+      "corrects": null
+    }
+  ]
+}

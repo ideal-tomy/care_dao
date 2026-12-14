@@ -1,1 +1,34 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>介護の記録とねぎらい</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reference-style.css"></head><body><div id="app"></div><script type="module" src="/app.js"></script></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <title>むすぶケア｜介護の記録とねぎらい</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/reference-style.css">
+  <link rel="stylesheet" href="/release-style.css">
+  <link rel="stylesheet" href="/care-history.css">
+  <link rel="stylesheet" href="/stage.css">
+</head>
+<body>
+  <div id="app">
+    <main class="intro">
+      <p>デモを読み込んでいます。</p>
+    </main>
+  </div>
+  <script>
+    const startupMessage = document.querySelector('#app p');
+    if (location.protocol === 'file:') {
+      const link = document.createElement('a');
+      link.href = 'http://127.0.0.1:4175/';
+      link.textContent = 'むすぶケアのデモを開く';
+      startupMessage.replaceChildren(link);
+    } else {
+      import('/app.js').catch(error => {
+        startupMessage.textContent = 'デモを読み込めませんでした。ページを再読み込みしてください。';
+        console.error(error);
+      });
+    }
+  </script>
+</body>
+</html>
