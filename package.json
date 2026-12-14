@@ -11,7 +11,8 @@
     "start": "node server.mjs",
     "verify": "node scripts/verify-deploy.mjs",
     "verify:color": "node verify-text-color.cjs",
-    "verify:history": "node --test verify-history.mjs"
+    "verify:history": "node --test verify-history.mjs",
+    "deploy:vercel": "vercel deploy --prod"
   },
   "devDependencies": {
     "playwright": "^1.52.0"

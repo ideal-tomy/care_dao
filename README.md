@@ -4,18 +4,26 @@ Node.js 20 以上で動きます。ランタイムの npm 依存は不要で、`
 
 ## デプロイ
 
-このリポジトリは静的ファイルと `server.mjs` だけで配信できます。本番は**デモ用**であり、認証や個人情報の保護はありません。公開は説明・体験用途に限ってください。
+本番は**デモ用**であり、認証や個人情報の保護はありません。公開は説明・体験用途に限ってください。
+
+### Vercel（推奨）
+
+ビルドは不要です。ルートの `vercel.json` が SPA のルーティングと `/demo/` の配信を担います。
+
+1. [Vercel](https://vercel.com) で GitHub リポジトリ `ideal-tomy/care_dao` をインポートする。
+2. Framework Preset は **Other** のまま、Build Command と Output Directory は空でよい（`vercel.json` で上書き済み）。
+3. Deploy 後、入口は `/`、体験画面は `/stage`、家族は `/family`、管理は `/admin`。
+
+CLI から一度だけ試す場合: `npx vercel`（本番は `npx vercel --prod`）。事前に [Vercel CLI](https://vercel.com/docs/cli) でログインが必要です。
+
+### ローカルとその他
 
 | 方法 | 手順 |
 | --- | --- |
-| **npm** | `npm start`（`PORT` をホスティング側が渡す想定） |
+| **npm** | `npm start` または `node server.mjs`（`PORT` / `HOST`、死活 `/health`） |
 | **Docker** | `docker build -t care-dao-demo .` → `docker run -p 4175:4175 care-dao-demo` |
-| **Render** | リポジトリを接続し、ルートの `render.yaml`（Docker）を読み込む |
-| **任意の PaaS** | ビルド不要。起動コマンド `node server.mjs`、ヘルスチェック `/health` |
 
-push 前の検証: `npm install` のあと `npm run verify`（構文・台帳・履歴テスト）。ブラウザ込みの文字色検査はサーバー起動中に `npm run verify:color`（CI では GitHub Actions の `verify` ワークフローが Chromium で実行）。
-
-ローカルで従来どおり `node verify.mjs` だけでも台帳整合性を確認できます。
+push 前の検証: `npm install` のあと `npm run verify`。文字色検査はサーバー起動中に `npm run verify:color`（GitHub Actions でも実行）。
 
 データは同一ブラウザの localStorage に保存し、別タブにも反映します。異なるブラウザ・端末間は同期しません。管理画面の「デモを初期化」で投稿を含むデモ状態を削除し、初期データに戻せます。
 

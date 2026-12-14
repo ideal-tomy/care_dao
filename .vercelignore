@@ -1,0 +1,10 @@
+node_modules
+.github
+Dockerfile
+render.yaml
+scripts/verify-deploy.mjs
+verify-*.cjs
+verify-*.mjs
+verify.mjs
+.env
+.env.*
