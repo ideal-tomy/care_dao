@@ -14,6 +14,7 @@
     "start": "vite preview --host 0.0.0.0 --port 4175",
     "start:legacy": "node server.mjs",
     "verify": "node scripts/verify-deploy.mjs",
+    "verify:experience": "node verify-experience.cjs",
     "verify:color": "node verify-text-color.cjs",
     "verify:history": "node --test verify-history.mjs",
     "deploy:vercel": "vercel deploy --prod"

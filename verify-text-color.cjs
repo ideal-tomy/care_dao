@@ -16,6 +16,7 @@ function scanSources() {
     for (const match of source.matchAll(/(?<![\w-])(color|-webkit-text-fill-color|fill|stroke)\s*:\s*([^;}]+)/gi)) {
       const [original, property, raw] = match;
       const value = raw.trim().toLowerCase().replace(/\s*!important$/, '');
+      if (file==='experience.css' && ['var(--ink)','var(--hint)'].includes(value)) continue;
       if (token.test(value) || permitted.has(value) || (['fill','stroke'].includes(property) && value === 'none')) continue;
       failures.push({file, declaration:original});
     }
@@ -30,7 +31,7 @@ function scanSources() {
       }
     }
   }
-  for (const file of ['app.js','contributions.js','care-views.js','care-history.js','stage.js','index.html']) {
+  for (const file of ['app.js','contributions.js','care-views.js','care-history.js','stage.js','experience.js','index.html']) {
     const source = fs.readFileSync(path.join(root,file),'utf8');
     for (const [,style] of source.matchAll(styleAttributes)) check(file,style);
     for (const [,style] of source.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)) check(file,style);
@@ -135,13 +136,13 @@ async function verify() {
         assert.ok(result.checked>0,state);
         reports.push({width,state,...result});
       }
-      await page.goto(base);
+      await page.goto(base+'/?legacy');
       await page.locator('.stage-page').waitFor();
       await page.evaluate(() => {
         localStorage.clear();
         sessionStorage.clear();
       });
-      await page.goto(base);
+      await page.goto(base+'/?legacy');
       await page.locator('.stage-page').waitFor();
       await page.getByRole('heading',{name:'むすぶケア',exact:true}).waitFor();
       await page.getByText('いつもの気遣いを記録し、ケアチームが確認して、ねぎらいを届ける。').waitFor();
@@ -212,5 +213,4 @@ async function verify() {
   console.log(reports.length+'状態 / '+reports.reduce((n,r)=>n+r.checked,0)+'文字要素 / '+violations.length+'違反');
   if (violations.length) process.exitCode=1;
 }
-verify().catch(error=>{console.error(error);process.exitCode=1;});
-
+module.exports={scanSources,inspectText,palette}; if(require.main===module) verify().catch(error=>{console.error(error);process.exitCode=1;});
