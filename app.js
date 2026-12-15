@@ -95,8 +95,9 @@ const iconPaths={mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M
 const ico=n=>`<svg aria-hidden="true" class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${iconPaths[n]||iconPaths.diary}</svg>`;
 const iconByUrl={'/family/report':'report','/family/diary':'diary','/family/chat':'chat','/family/thanks':'thanks','/family/camera':'camera'};
 const link=(url,title,sub,cls='')=>`<a data-link class="action ${cls}" href="${url}"><span class="action-icon">${ico(iconByUrl[url])}</span><span class="action-copy"><b>${title}</b><span>${sub}</span></span><span class="action-arrow" aria-hidden="true">›</span></a>`;
-const back=(to='/family')=>`<a data-link href="${to}" class="back">← ${to==='/'?'入口へ':'ホームへ'}</a>`;
-function demoControls(){return `<details class="demo-tools"><summary title="${isCare20()?'試演設定':'デモ操作'}" aria-label="${isCare20()?'試演設定':'デモ操作'}">${ico('profile')}</summary><div class="demo-body"><label for="person">家族画面で表示する人</label><select id="person">${familyIds().map(id=>`<option value="${id}" ${person===id?'selected':''}>${esc(name(id))}さん</option>`).join('')}</select>${isCare20()?'<p>20人のサンプル</p><div class="demo-actions"><button data-reset-care>20人のデモを初期化する</button><button data-do="switch-care20">既存デモに戻る</button></div>':`<p>試演を始めると、現在のデモ内の投稿や確認結果は初期化されます。</p><div class="demo-actions"><button data-do="scenario">写真を送るところから試す</button><button data-do="reset">基準状態に戻す</button><button data-do="expanded">追加サンプルで試す</button><button data-do="switch-care20">20人のサンプルで試す</button></div>`}<a href="/family" target="_blank">家族画面を開く</a>　<a href="/admin" target="_blank">管理画面を開く</a><p><a data-link href="/">入口へ戻る</a></p></div></details>`}
+const isStagePath=()=>{const p=route();return p==='/'||p==='/stage'};
+const back=(to='/family')=>`<a data-link href="${to}" class="back link-back">← ${to==='/'?'体験へ':'ホームへ'}</a>`;
+function demoControls(){return `<details class="demo-tools"><summary title="${isCare20()?'試演設定':'デモ操作'}" aria-label="${isCare20()?'試演設定':'デモ操作'}">${ico('profile')}</summary><div class="demo-body"><label for="person">家族画面で表示する人</label><select id="person">${familyIds().map(id=>`<option value="${id}" ${person===id?'selected':''}>${esc(name(id))}さん</option>`).join('')}</select>${isCare20()?'<p>20人のサンプル</p><div class="demo-actions"><button data-reset-care>20人のデモを初期化する</button><button data-do="switch-care20">既存デモに戻る</button></div>':`<p>試演を始めると、現在のデモ内の投稿や確認結果は初期化されます。</p><div class="demo-actions"><button data-do="scenario">写真を送るところから試す</button><button data-do="reset">基準状態に戻す</button><button data-do="expanded">追加サンプルで試す</button><button data-do="switch-care20">20人のサンプルで試す</button></div>`}<a href="/family" target="_blank">家族画面を開く</a>　<a href="/admin" target="_blank">管理画面を開く</a><p><a data-link class="link-back" href="/">体験へ戻る</a></p></div></details>`}
 function family(content, title='', backTo='/family/diary') {
   const path=route();
   const items=[['/family','ホーム','home'],['/family/diary','日記','book'],['/family/chat','チャット','chat'],['/family/thanks','ねぎらい','thanks']];
@@ -112,7 +113,7 @@ function admin(content) {
   const path=route();
   const nav=isCare20()?[['/admin','登録者・世帯','users'],['/admin/points','付与履歴','diary'],['/admin/rules','ルールを試す','flask']]:
     [['/admin','概要','home'],['/admin/households','世帯','users'],['/admin/reviews','記録と判定','diary'],['/admin/points','ポイント履歴','thanks']];
-  const links=nav.map(([url,label,icon])=>`<a data-link class="${path===url||(url==='/admin'&&isCare20()&&['/admin/households','/admin/reviews'].includes(path))?'active':''}" href="${url}">${ico(icon)}<span>${label}</span></a>`).join('')+'<a data-link href="/">← 入口へ</a>';
+  const links=nav.map(([url,label,icon])=>`<a data-link class="${path===url||(url==='/admin'&&isCare20()&&['/admin/households','/admin/reviews'].includes(path))?'active':''}" href="${url}">${ico(icon)}<span>${label}</span></a>`).join('')+'<a data-link class="link-back" href="/">← 体験へ</a>';
   const brand=`<a data-link href="/admin" class="admin-brand"><span class="brand-mark">${ico('logo')}</span>むすぶケア</a>`;
   return `<div class="admin ${isCare20()?'release-admin':''}"><aside class="sidebar">${brand}<nav>${links}</nav></aside>
     <div class="admin-content"><header class="admin-toolbar"><div class="admin-mobile">${brand}<details class="mobile-menu"><summary>メニュー</summary><nav>${links}</nav></details></div>${demoControls()}</header>
@@ -120,12 +121,12 @@ function admin(content) {
 }
 function home(){if(isCare20())return careHome();let mine=state.grants.filter(g=>g.person===person&&(!isCare20()||kindOf(g)==='感謝'&&g.points>0&&!localStorage.getItem(careReadKey(g.id))));const latest=mine.at(-1);const recent=isCare20()?ownDiaries().at(-1):null;return family(`<div class="home-heading"><h1>${esc(name(person))}さん</h1><p>${esc(state.households.find(h=>h.id===familyHousehold())?.name)}</p></div><section class="home-actions" aria-label="できること">${isCare20()?`<div class="home-grid care-home-grid">${link('/family/diary','日記を残す','自分だけに保存')}${link('/family/report','報告する','ケアマネージャーへ')}</div>${recent?`<p><a data-link href="/family/diary?saved=${esc(recent.id)}">最近の日記 · ${esc(recent.time)}</a></p>`:''}`:`${link('/family/report','報告する','今日の様子をケアマネージャーへ','strong')}<div class="home-grid">${link('/family/diary','日記を残す','文字・音声・写真')}${link('/family/chat','チャット','ケアマネージャーと話す')}</div>`}${mine.length?`<a data-link href="/family/thanks${isCare20()?'?received='+encodeURIComponent(latest.id):''}" class="home-notice"><span class="notice-icon">${ico('thanks')}</span><span><b>${isCare20()?esc(name(latest.reviewer))+'さんからねぎらい':'ケアマネージャーからねぎらい'}</b><small>届いた言葉を読む</small></span><span aria-hidden="true">›</span></a>`:''}</section>${isCare20()?'':`<section class="other-actions">${link('/family/camera','見守りの記録','作動理由と共有先を確認')}</section>`}`)}
 function inputScreen(diary=false){if(diary&&isCare20())return careDiaryEditor();if(isCare20()&&step==='choose')return new URLSearchParams(location.search).has('from-diary')?careReportDiaryList():careReportChoices();let title=diary?'日記を書く':'ケアマネージャーに報告する';if(step==='choose'||step==='diary-choose')return family(`${back()}<h1>${title}</h1><p>${diary?'自分だけの記録として保存します。':'伝えやすい方法を選んでください。'}</p>${isCare20()&&!diary&&ownDiaries().length?`<details><summary>日記から選ぶ</summary>${ownDiaries().map(r=>`<p><a data-link href="/family/report?diary=${esc(r.id)}">${esc(r.time)} · ${esc(r.text || r.medium)}</a></p>`).join('')}</details>`:''}<div class="stack"><button data-type="voice">話して伝える<br><span class="muted">音声を録音する</span></button><button data-type="file">${isCare20()?'ファイルを選ぶ':'写真・動画を送る'}<br><span class="muted">ファイルを選ぶ</span></button><button data-type="text">文字で伝える<br><span class="muted">内容を入力する</span></button></div>`);
-if(isCare20())return step==='done'?careReportDone():careReportForm();if(step==='done')return family(`${back()}<div class="notice"><h1>${diary?'自分だけのメモに保存しました':'ケアマネージャーに送りました'}</h1><p>${esc(draft.text)||'ファイルを送信しました'}</p></div><button class="primary" data-do="home">ホームに戻る</button>`);
+if(isCare20())return step==='done'?careReportDone():careReportForm();if(step==='done')return family(`${back()}<div class="notice"><h1>${diary?'自分だけのメモに保存しました':'ケアマネージャーに送りました'}</h1><p>${esc(draft.text)||'ファイルを送信しました'}</p></div><a data-link href="/family" class="link-back">ホームへ戻る</a>`);
 let media=draft.type==='voice'?`<div class="card"><p>音声はこの端末で録音できます。</p><button data-do="record">録音開始</button><button data-do="stop" id="stop-record" disabled>録音を終える</button><p id="record-status"></p>${draft.preview?`<audio controls src="${esc(draft.preview)}"></audio>`:''}<button data-do="sample-voice">見本の音声で試す</button><p class="muted">見本の実音声は制作待ちです。台本と模擬文字起こしで操作を試せます。</p></div>`:draft.type==='file'?`<label for="file">${isCare20()?'音声・写真・動画を選ぶ':'写真・動画を選ぶ'}</label><input id="file" type="file" accept="audio/*,image/*,video/*">${draft.preview?(draft.file?.startsWith('audio/')?attachmentHTML({attachment:draft.preview}):draft.file?.startsWith('video/')?`<video controls class="photo" src="${esc(draft.preview)}"></video>`:`<img class="photo" src="${esc(draft.preview)}" alt="選択した画像のプレビュー">`):''}<button data-do="sample-photo">見本の画像で試す</button><p class="muted">見本は写真の代替イラストです。動画見本は制作待ちです。</p>`:'';
 return family(`<button class="form-back" data-do="input-back">← 戻る</button><h1>${step==='confirm'?(diary?'日記の内容を確認':'ケアマネージャーに送る内容'):title}</h1>${diary?'<span class="badge">自分だけ</span>':`<p>送り先：ケアマネージャー（${managerName()}さん）</p>`}${step==='edit'?`${media}<label for="text">${draft.type==='voice'?'文字起こし・説明（訂正できます）':'伝える内容'}</label><textarea id="text" aria-describedby="input-error">${esc(draft.text)}</textarea><p id="input-error" class="error" role="alert"></p><button class="primary" data-do="confirm">内容を確認する</button>`:`<div class="card"><p>${esc(draft.text)||'（説明なし）'}</p>${draft.preview&&draft.type==='file'?(draft.file?.startsWith('audio/')?attachmentHTML({attachment:draft.preview}):draft.file?.startsWith('video/')?`<video controls class="photo" src="${esc(draft.preview)}"></video>`:`<img class="photo" src="${esc(draft.preview)}" alt="送信する画像">`):draft.preview&&draft.type==='voice'?`<audio controls src="${esc(draft.preview)}"></audio>`:''}<p>共有先：${diary?'自分だけ':managerName()+'さん'}</p></div><button class="primary" data-do="submit">${diary?(isCare20()?'自分だけに保存':'保存する'):(isCare20()?'報告を送る':'ケアマネージャーに送る')}</button><p id="care-save-status" role="status"></p><button data-do="edit">内容を直す</button>`}`)}
 function diaryPage(){if(isCare20())return careDiary();return family(`${back()}<h1>日記</h1><p>自分だけの記録です。選んだ日記だけ共有できます。</p><button class="primary" data-do="new-diary">日記を書く</button><div class="stack">${state.records.filter(r=>(r.medium==='日記'||r.diary)&&r.household===familyHousehold()&&r.author===person).map(r=>`<article class="card"><span class="badge">${esc(r.share)}</span><p>${esc(r.text)}</p>${assetNotice(r)}${r.share==='自分だけ'?`<button data-share="${r.id}">この日記を${managerName()}さんに共有する</button>`:''}</article>`).join('')||'<p class="empty">まだ日記はありません。</p>'}</div>`)}
-function chat(){if(isCare20())return careChat();let rs=state.records.filter(r=>r.household===familyHousehold()&&r.medium==='チャット'&&r.share!=='自分だけ');return family(`${back()}<h1>ケアマネージャーとのチャット</h1><p class="muted">日々の連絡や相談はこちらから</p>${rs.map(r=>`<div class="card record"><b>${name(r.author)}さん</b> <span class="muted">${esc(r.time)}</span><p>${esc(r.text)}</p></div>`).join('')}<label for="chat-text">返信を書く</label><textarea id="chat-text" placeholder="メッセージを入力"></textarea><button class="primary" data-do="send-chat">返信を送る</button>`)}
-function thanks(){if(isCare20())return careFamilyHistory();return family(`${back()}<h1>届いたねぎらい</h1><p class="muted">支えてくれたことへの感謝をお届けします。</p>${state.grants.filter(g=>g.person===person).map(g=>`<article class="notice"><span class="badge">${esc(name(g.reviewer))}さんから</span><p>${esc(g.message)}</p><hr><b>ありがとうの記録 ＋${g.points}pt</b><p class="small">${esc(g.id)} · ${esc(g.time)}</p><details><summary>出来事の要旨を見る</summary><p>${esc(state.events.find(e=>e.id===g.event)?.description)}</p></details><button data-correct="${g.id}">内容の訂正を依頼する</button></article>`).join('')||'<p class="empty">まだ届いたねぎらいはありません。</p>'}`)}
+function chat(){if(isCare20())return careChat();let rs=state.records.filter(r=>r.household===familyHousehold()&&r.medium==='チャット'&&r.share!=='自分だけ');return family(`${back()}<h1>ケアマネージャーとのチャット</h1><p class="empty-note">日々の連絡や相談はこちらから</p><div class="care-chat">${rs.map(r=>`<div class="chat-row ${r.author===person?'is-mine':''}"><div class="chat-meta"><b>${esc(name(r.author))}さん</b><time>${esc(r.time)}</time></div><article class="chat-bubble"><p>${esc(r.text)}</p></article></div>`).join('')||'<p class="empty-note">まだ会話はありません。</p>'}</div><label for="chat-text">返信を書く</label><textarea id="chat-text" placeholder="メッセージを入力"></textarea><button class="primary" data-do="send-chat">返信を送る</button>`)}
+function thanks(){if(isCare20())return careFamilyHistory();return family(`${back()}<h1>届いたねぎらい</h1><p class="empty-note">支えてくれたことへの感謝をお届けします。</p><div class="record-list">${state.grants.filter(g=>g.person===person).map(g=>`<details class="record-row"><summary><time>${esc(g.time)}</time><span>${esc(g.message||'ねぎらい')}</span></summary><p>${esc(name(g.reviewer))}さんから　ありがとうの記録 ＋${g.points}pt</p><p>${esc(state.events.find(e=>e.id===g.event)?.description||'')}</p><button data-correct="${g.id}">内容の訂正を依頼する</button></details>`).join('')||'<p class="empty-note">まだ届いたねぎらいはありません。</p>'}</div>`)}
 function dashboard(){let waiting=records().filter(r=>r.unanswered),reviews=pending(),latest=state.grants.at(-1),total=waiting.length+reviews.length;return admin(`<header class="admin-heading"><div><h1>ケアチームの概要</h1><p>今週の連絡と記録</p></div><span class="badge">担当　${managerName()}さん</span></header><div class="dashboard-layout"><section class="card queue-card"><div class="row queue-header"><h2>対応が必要な連絡・記録</h2><span class="badge pending">${total}件</span></div>${waiting.map(r=>`<div class="queue-item"><div><b>${esc(state.households.find(h=>h.id===r.household)?.name)}</b> <span class="badge pending">返信待ち</span><p>${esc(r.text)}</p><small>${esc(r.time)} · チャット</small></div><a data-link class="button-link" href="/admin/households?id=${encodeURIComponent(r.household)}&filter=reply">返信する</a></div>`).join('')}${reviews.map(r=>`<div class="queue-item"><div><b>${esc(state.households.find(h=>h.id===r.household)?.name)}</b> <span class="badge pending">確認待ち</span><p>${esc(state.events.find(e=>e.id===r.event)?.description||'確認が必要な記録')}</p><small>共有記録と訪問記録</small></div><a data-link class="button-link" href="/admin/reviews">記録を確認する</a></div>`).join('')}${!total?'<p>対応待ちの連絡・記録はありません。</p>':''}</section><section class="card summary-card"><h2>今週届けたねぎらい</h2>${latest?`<div class="summary-quote"><b>${esc(name(latest.person))}さんへ</b><p>${esc(state.events.find(e=>e.id===latest.event)?.description||'支えへの感謝')}</p></div>`:'<p>今週届けたねぎらいはありません。</p>'}<div class="summary-stats"><a data-link href="/admin/points"><strong>${points()} pt</strong>発行ポイント</a><a data-link href="/admin/households"><strong>${state.households.length} 世帯</strong>登録世帯</a></div><a data-link href="/admin/points" class="summary-link">ポイント履歴を見る →</a></section></div><div class="dashboard-filters"><a data-link href="/admin/households?filter=reply">返信待ち ${waiting.length}件</a><a data-link href="/admin/households?filter=review">確認待ち ${reviews.length}件</a></div>`)}
 const filterLabels={reply:'返信待ち',review:'確認待ち'};
 function timeOrder(r){if(r.createdAt)return Date.parse(r.createdAt)||0;let day={'月':1,'火':2,'水':3,'木':4,'金':5,'土':6,'日':7},match=(r.time||'').match(/(月|火|水|木|金|土|日)曜\s*(\d{1,2}):(\d{2})/);if(!match)return r.time==='今週'?8e6:0;return (r.time.includes('前週')?-7:0)*1e6+day[match[1]]*1e6+Number(match[2])*60+Number(match[3])}
@@ -150,13 +151,13 @@ async function ensureCare20ForStage() {
 }
 function render(){
   let p=route();
-  if(p==='/stage'){
+  if(isStagePath()){
     if(!isCare20()){
       app.innerHTML=`<main class="intro"><p>体験画面を準備しています。</p></main>`;
       ensureCare20ForStage().then(ok=>{
-        if(route()!=='/stage')return;
+        if(!isStagePath())return;
         if(!ok){
-          app.innerHTML=`<main class="intro"><p>20人のサンプルを読み込めませんでした。</p><p><a data-link href="/">入口へ</a></p></main>`;
+          app.innerHTML=`<main class="intro"><p class="empty-note">20人のサンプルを読み込めませんでした。</p></main>`;
           return;
         }
         person=STAGE_PERSON;
@@ -170,7 +171,7 @@ function render(){
     app.innerHTML=renderStage(state,{esc,ico});
     return;
   }
-  app.innerHTML=p==='/'?`<header class="family-top"><div class="family-top-inner"><span class="brand"><span class="brand-mark">${ico('logo')}</span>むすぶケア</span></div></header><main class="intro"><section class="hero"><div><h1><span>いつもの暮らしに、</span><span>ありがとうを。</span></h1></div><svg class="hero-art" aria-hidden="true" viewBox="0 0 360 180" fill="none"><path d="M16 121C69 69 104 67 145 108c42 43 99 21 112-25 11-41-40-56-58-27-16 26 15 62 57 76 32 11 62 10 91-12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M87 84C69 83 58 69 56 53c17 1 32 12 31 31Zm3 0c5-19 17-27 34-28-5 19-18 28-34 28Z" fill="currentColor"/></svg></section><div class="intro-entries"><a data-link href="/stage" class="intro-entry"><span class="action-icon">${ico('flask')}</span><span><b>体験を始める</b><small>スマホで送ると、右で確認する</small></span><span class="action-arrow">›</span></a><a data-link href="/family" class="intro-entry"><span class="action-icon">${ico('home')}</span><span><b>本人・ご家族の方</b><small>日々の様子を伝える・記録する</small></span><span class="action-arrow">›</span></a><a data-link href="/admin" class="intro-entry"><span class="action-icon">${ico('users')}</span><span><b>ケアチームの方</b><small>活動と付与履歴を見る</small></span><span class="action-arrow">›</span></a></div></main>`:p==='/family'?home():p==='/family/report'?(isCare20()&&new URLSearchParams(location.search).has('diary')?careDiaryReport():inputScreen()):p==='/family/diary'?(step==='choose'?diaryPage():inputScreen(true)):p==='/family/chat'?chat():p==='/family/thanks'?thanks():p==='/family/camera'&&!isCare20()?family(`${back()}<h1>見守りの記録</h1><div class="card"><h2>物音を確認しました</h2><p>木曜 14:22 ／ 作動理由：物音</p><p>共有先：許可された確認担当</p><p>映像は制作待ちです。箱を拾う手元を確認し、安全確認を完了しました。</p></div>`):p==='/admin'?(isCare20()?admin(carePages().roster()):dashboard()):p==='/admin/households'?(isCare20()?admin(carePages().roster()):households()):p==='/admin/rules'&&isCare20()?admin(carePages().rules()):p==='/admin/reviews'?reviews():p==='/admin/points'?pointPage():family(`${back('/')}<h1>ページが見つかりません</h1>`);
+  app.innerHTML=p==='/family'?home():p==='/family/report'?(isCare20()&&new URLSearchParams(location.search).has('diary')?careDiaryReport():inputScreen()):p==='/family/diary'?(step==='choose'?diaryPage():inputScreen(true)):p==='/family/chat'?chat():p==='/family/thanks'?thanks():p==='/family/camera'&&!isCare20()?family(`${back()}<h1>見守りの記録</h1><div class="card"><h2>物音を確認しました</h2><p>木曜 14:22 ／ 作動理由：物音</p><p>共有先：許可された確認担当</p><p>映像は制作待ちです。箱を拾う手元を確認し、安全確認を完了しました。</p></div>`):p==='/admin'?(isCare20()?admin(carePages().roster()):dashboard()):p==='/admin/households'?(isCare20()?admin(carePages().roster()):households()):p==='/admin/rules'&&isCare20()?admin(carePages().rules()):p==='/admin/reviews'?reviews():p==='/admin/points'?pointPage():family(`${back('/family')}<h1>ページが見つかりません</h1>`);
 }
 document.addEventListener('input',e=>{if(e.target.id==='text')draft.text=e.target.value;if(e.target.id==='sim'){sim=Number(e.target.value);if(sim>=9&&consent&&!state.reviews.some(r=>r.id==='H02')){state.reviews.push({id:'H02',household:'Y',event:'E03',evidence:['C02'],person:null,reviewer:'sato',status:'保留',reason:'行為者は未確認'});save()}render()}});
 document.addEventListener('change',e=>{if(e.target.id==='person'){person=e.target.value;sessionStorage.setItem(personKey(),person);if(isCare20()){draft={type:'',text:'',file:null,preview:'',sample:false};step='choose'}render()}if(e.target.id==='consent'){consent=e.target.checked;sim=0;render()}if(e.target.id==='file'&&e.target.files[0]){let f=e.target.files[0],r=new FileReader(),editing=draft;r.onload=()=>{if(draft!==editing)return;draft.preview=r.result;draft.file=f.type;draft.filename=f.name;render()};r.readAsDataURL(f)}});
@@ -196,8 +197,8 @@ function careChat() {
     (r.author===person||r.recipient===person||r.share==='家族'||r.share.split('・').includes(name(person))))
     .sort((a,b)=>timeOrder(a)-timeOrder(b));
   return family(`${back()}<h1>ケアマネージャーと話す</h1><div class="care-chat">${entries.map(r=>
-    `<article class="chat-bubble ${r.author===person?'chat-mine':''}"><small>${esc(name(r.author))}さん · ${esc(r.time)}</small>
-    <p>${esc(r.text)}</p></article>`).join('')}</div>
+    `<div class="chat-row ${r.author===person?'is-mine':''}"><div class="chat-meta"><b>${esc(name(r.author))}さん</b><time>${esc(r.time)}</time></div>
+    <article class="chat-bubble"><p>${esc(r.text)}</p></article></div>`).join('')||'<p class="empty-note">まだ会話はありません。</p>'}</div>
     <label for="chat-text">メッセージ</label><textarea id="chat-text"></textarea>
     <button class="primary" data-do="send-chat">送る</button><p id="chat-status" role="status"></p>`);
 }
@@ -296,7 +297,7 @@ function careReportDiaryList() {
 function careReportDone() {
   return family(`<section class="diary-sheet"><h2>報告を送りました</h2><p>宛先　ケアマネージャー（${esc(managerName())}さん）</p>
     ${attachmentHTML({attachment:draft.preview})}<p>${esc(draft.text)}</p>
-    <a data-link href="/family">ホームへ戻る</a></section>`,'報告する','/family');
+    <a data-link class="link-back" href="/family">ホームへ戻る</a></section>`,'報告する','/family');
 }
 function careReportForm() {
   const previous=state.records.filter(r=>r.author===person&&r.household===familyHousehold()&&
@@ -393,29 +394,26 @@ function careFamilyHistory() {
   if(received) localStorage.setItem(careReadKey(received.id),'1');
   return family(`${back()}<h1>届いたお礼と活動の履歴</h1><div class="tabs">
     <a data-link href="/family/thanks">すべて</a>${kinds.map(k=>`<a data-link href="/family/thanks?kind=${encodeURIComponent(k)}" ${k===selected?'aria-current="page"':''}>${k} ${quantity(mine,k)}</a>`).join('')}</div>
-    ${[...mine].reverse().sort((a,b)=>Number(kindOf(b)==="感謝")-Number(kindOf(a)==="感謝")).filter(g=>received?g.id===received.id:!selected||kindOf(g)===selected).map(familyGrant).join('')||(shared.length?'':'<p>この種類の履歴はまだありません。</p>')}
-    ${shared.map(e=>`<article class="card"><h2>${esc(e.description)}</h2>${familyFollow(state,person,e.id,esc)}</article>`).join('')}`);
+    <div class="record-list">${[...mine].reverse().sort((a,b)=>Number(kindOf(b)==="感謝")-Number(kindOf(a)==="感謝")).filter(g=>received?g.id===received.id:!selected||kindOf(g)===selected).map(g=>familyGrant(g,!!received)).join('')||(shared.length?'':'<p class="empty-note">この種類の履歴はまだありません。</p>')}
+    ${shared.map(e=>`<details class="record-row"><summary><time></time><span>${esc(e.description)}</span></summary>${familyFollow(state,person,e.id,esc)}</details>`).join('')}</div>`);
 }
-function familyGrant(grant) {
+function familyGrant(grant, forceOpen=false) {
   const kind=kindOf(grant);
   const source=state.records.find(r=>grant.evidence?.includes(r.id)&&r.id==='XR008'&&r.share!=='自分だけ');
   const showWords=source&&grant.event==='XE007'&&grant.person==='XF03'&&kind==='感謝'&&grant.points>0;
-  const words=grant.message?`<p>${esc(grant.message)}</p>`:'';
+  const title=state.events.find(event=>event.id===grant.event)?.description||grant.title||kind;
+  const line=kind==='感謝'&&grant.message?grant.message:title;
   const basis=state.records.filter(record=>grant.evidence?.includes(record.id)&&record.household===familyHousehold()&&
     (record.author===person||record.share==='家族'||record.share.split('・').includes(name(person))));
-  return `<article class="${kind==='感謝'?'notice':'card'}">
-    ${kind==='感謝'?' <strong>届いたお礼</strong>'+words:''}<b>${kind} ${grant.points>0?'+':''}${grant.points}</b>
-    <p>${esc(state.events.find(event=>event.id===grant.event)?.description||grant.title||kind)}</p>
-    <small>${grant.reviewer?`${esc(name(grant.reviewer))}さん · `:''}${esc(grant.time)} · ${esc(grant.method||'職員確認')}</small>
-    ${kind!=='感謝'?words:''}
-    ${showWords?`<details open><summary>お礼のきっかけ</summary>
-      <p>${esc(source.time)}　千代さんの言葉</p>
-      <blockquote>${esc(source.text?.match(/「.*」/)?.[0])}</blockquote>
-      <small>訪問職員（${esc(name(source.author))}さん）の記録より</small></details>`:''}
+  return `<details class="record-row" ${forceOpen?'open':''}>
+    <summary><time>${esc(grant.time)}</time><span>${esc(line)}</span></summary>
+    <p>${kind} ${grant.points>0?'+':''}${grant.points}${grant.reviewer?` · ${esc(name(grant.reviewer))}さん`:''} · ${esc(grant.method||'職員確認')}</p>
+    ${kind==='感謝'&&grant.message&&grant.message!==line?`<p>${esc(grant.message)}</p>`:''}
+    ${kind!=='感謝'&&grant.message?`<p>${esc(grant.message)}</p>`:''}
+    ${showWords?`<p>${esc(source.time)}　千代さんの言葉</p><blockquote>${esc(source.text?.match(/「.*」/)?.[0])}</blockquote><p>訪問職員（${esc(name(source.author))}さん）の記録より</p>`:''}
     ${grant.points>0&&grant.event&&(kind==='感謝'||(kind==='支援'&&!state.grants.some(g=>g.event===grant.event&&g.person===person&&kindOf(g)==='感謝')))?familyFollow(state,person,grant.event,esc):''}
-    ${grant.private?`<a data-link href="/family/diary?saved=${esc(grant.origin)}">自分の日記を開く</a>`:''}
-    ${basis.length?`<details><summary>この履歴の根拠と共有先</summary>
-      ${basis.map(record=>`<p>${esc(name(record.author))} · ${esc(record.time)} · ${esc(record.share)}</p><p>${esc(record.text)}</p>`).join('')}</details>`:''}</article>`;
+    ${grant.private?`<a data-link class="link-back" href="/family/diary?saved=${esc(grant.origin)}">自分の日記を開く</a>`:''}
+    ${basis.length?basis.map(record=>`<p>${esc(name(record.author))} · ${esc(record.time)} · ${esc(record.share)}</p><p>${esc(record.text)}</p>`).join(''):''}</details>`;
 }
 async function saveCareInput(button) {
   if (button.disabled) return;
@@ -466,7 +464,7 @@ document.addEventListener('click', e => {
   if (openSettings && !openSettings.contains(e.target)) openSettings.open = false;
 });
 document.addEventListener('click', async e => {
-  if (route() !== '/stage') return;
+  if (!isStagePath()) return;
   const tab = e.target.closest('[data-stage-tab]');
   if (tab) {
     const session = loadStageSession();
@@ -521,7 +519,7 @@ document.addEventListener('click', async e => {
     saveStageSession(session);
     render();
     window.setTimeout(() => {
-      if (route() !== '/stage') return;
+      if (!isStagePath()) return;
       stageOffer(loadStageSession(), 'return');
       render();
     }, 500);
@@ -531,7 +529,7 @@ document.addEventListener('click', async e => {
   if (reply) {
     const id = reply.dataset.stageReply;
     window.setTimeout(() => {
-      if (route() !== '/stage') return;
+      if (!isStagePath()) return;
       const next = stageReply(loadStageSession(), id);
       if (window.matchMedia('(max-width: 1099px)').matches) next.pane = 'phone';
       saveStageSession(next);
@@ -581,13 +579,13 @@ document.addEventListener('click', async e => {
     saveStageSession(session);
     render();
     window.setTimeout(() => {
-      if (route() !== '/stage') return;
+      if (!isStagePath()) return;
       if (id === 'photo') stageSend(loadStageSession());
       else stageOffer(loadStageSession(), id);
       render();
       if (window.matchMedia('(max-width: 1099px)').matches) {
         window.setTimeout(() => {
-          if (route() !== '/stage') return;
+          if (!isStagePath()) return;
           const next = loadStageSession();
           next.pane = 'admin';
           saveStageSession(next);
@@ -623,7 +621,7 @@ document.addEventListener('click', async e => {
     saveStageSession(session);
     render();
     window.setTimeout(() => {
-      if (route() !== '/stage') return;
+      if (!isStagePath()) return;
       const next = loadStageSession();
       next.notice = 'show';
       if (window.matchMedia('(max-width: 1099px)').matches) next.pane = 'phone';

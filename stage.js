@@ -186,13 +186,12 @@ function pastList(state, esc) {
   const rows = pastActivities(state);
   if (!rows.length) return '';
   return `<section class="stage-past"><h2>届いている記録</h2>
-    <div class="stage-list">${rows.map(g => {
+    <div class="stage-record-list">${rows.map(g => {
       const title = state.events.find(e => e.id === g.event)?.description || g.title || kindOf(g);
-      return `<article>
-        <b>${esc(honor(state, g.person))}　${esc(kindOf(g))}</b>
-        <p>${esc(title)}</p>
-        <time>${esc(g.time || '')}</time>
-      </article>`;
+      return `<details class="stage-record-row">
+        <summary><time>${esc(g.time || '')}</time><span>${esc(title)}</span></summary>
+        <p>${esc(honor(state, g.person))}　${esc(kindOf(g))}</p>
+      </details>`;
     }).join('')}</div></section>`;
 }
 
@@ -275,12 +274,14 @@ function phoneChat(state, session, esc) {
   const sending = session.phase === 'sending' && session.draft === 'return';
   const sent = actState(state, session, 'return') !== 'hidden';
   const replies = (session.notices || []).filter(item => item.where === 'chat');
+  const bubble = (who, text, mine = false) => `<div class="stage-chat-row${mine ? ' is-mine' : ''}">
+      <div class="stage-chat-meta"><b>${esc(who)}</b></div>
+      <article class="stage-chat-bubble"><p>${esc(text || '')}</p></article>
+    </div>`;
   return `<h2>チャット</h2>
-    <div class="stage-list">${rows.map(r => `<article>
-      <b>${esc(shortName(state, r.author))}さん</b><p>${esc(r.text || '')}</p>
-    </article>`).join('')}
-    ${sent ? `<article class="stage-chat-mine"><b>花さん</b><p>${esc(actBy('return').detail)}</p></article>` : ''}
-    ${replies.map(item => `<article><b>橋本さん</b><p>${esc(item.text)}</p></article>`).join('')}</div>
+    <div class="stage-chat">${rows.map(r => bubble(`${shortName(state, r.author)}さん`, r.text || '')).join('')}
+    ${sent ? bubble('花さん', actBy('return').detail, true) : ''}
+    ${replies.map(item => bubble('橋本さん', item.text)).join('')}</div>
     ${sent ? '' : `<form class="stage-composer"><p>${esc(actBy('return').detail)}</p>
       <button type="button" class="stage-primary" data-stage-send data-stage-act="return" ${sending ? 'disabled' : ''}>${sending ? '送っています' : 'この連絡を送る'}</button>
     </form>`}`;
@@ -290,18 +291,19 @@ function phoneThanks(state, session, esc) {
   const status = stageStatus(state, session);
   const grant = [...state.grants].reverse().find(g =>
     g.event === STAGE_EVENT && g.person === STAGE_PERSON && kindOf(g) === '支援' && g.points > 0);
-  const letter = status === 'confirmed' && grant ? `<article class="stage-letter">
-      <b>橋本さんから</b>
-      <h3>${esc(eventTitle(state))}</h3>
+  const letter = status === 'confirmed' && grant ? `<details class="stage-record-row" open>
+      <summary><time>${esc(grant.time || '')}</time><span>${esc(eventTitle(state))}</span></summary>
+      <p>橋本さんから</p>
       <p>${esc(grant.message || '')}</p>
-      <time>${esc(grant.time || '')}</time>
-    </article>` : '';
-  const letters = (session.notices || []).filter(item => item.where === 'thanks').map(item => `<article class="stage-letter">
-      <b>橋本さんから</b><h3>${esc(actBy(item.id)?.title || '')}</h3><p>${esc(item.text)}</p>
-    </article>`).join('');
+    </details>` : '';
+  const letters = (session.notices || []).filter(item => item.where === 'thanks').map(item => `<details class="stage-record-row" open>
+      <summary><time>いま</time><span>${esc(actBy(item.id)?.title || '')}</span></summary>
+      <p>橋本さんから</p>
+      <p>${esc(item.text)}</p>
+    </details>`).join('');
   return `<h2>ねぎらい</h2>
-    ${letter}${letters}
-    ${pastList(state, esc) || (letter || letters ? '' : '<p>まだ届いたねぎらいはありません。</p>')}`;
+    <div class="stage-record-list">${letter}${letters}</div>
+    ${pastList(state, esc) || (letter || letters ? '' : '<p class="empty-note">まだ届いたねぎらいはありません。</p>')}`;
 }
 
 function unreadCount(state, session) {
@@ -484,9 +486,10 @@ export function renderStage(state, {esc, ico}) {
     `<button type="button" data-stage-admin="${id}" ${session.admin === id ? 'aria-current="page"' : ''}>${label}</button>`).join('');
   return `<div class="stage-page" data-pane="${esc(session.pane)}">
     <div class="stage-bar">
-      <a data-link href="/">← 入口へ</a>
-      <h1>体験：報告と確認</h1>
-      <span></span>
+      <div class="stage-title">
+        <h1>むすぶケア</h1>
+        <p>いつもの気遣いを記録し、ケアチームが確認して、ねぎらいを届ける。</p>
+      </div>
     </div>
     <div class="stage-mobile-switch" role="group" aria-label="画面の切替">
       <button type="button" data-stage-pane="phone" aria-pressed="${session.pane === 'phone'}">スマホ</button>

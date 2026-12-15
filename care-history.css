@@ -47,7 +47,7 @@
   .family .follow .primary {min-height:60px}
 }
 
-.consult-link {display:block;min-height:50px;padding:12px 4px;color:var(--text-action);font-size:18px;font-weight:700}
+.consult-link {display:inline-block;min-height:0;padding:4px 0;color:var(--text-action);font-size:13px;font-weight:700;text-decoration:none}
 .follow .rule-case input[type=date]{min-height:48px}
 .follow .rule-case label:has(input[type=date]){border:0;padding:0;margin:0}
 .follow .choice span {word-break:keep-all;overflow-wrap:anywhere}

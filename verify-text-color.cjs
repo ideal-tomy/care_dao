@@ -135,12 +135,18 @@ async function verify() {
         assert.ok(result.checked>0,state);
         reports.push({width,state,...result});
       }
-      await page.goto(base); await page.getByRole('link',{name:/本人・ご家族/}).waitFor(); await audit('共通入口');
+      await page.goto(base);
+      await page.locator('.stage-page').waitFor();
       await page.evaluate(() => {
         localStorage.clear();
         sessionStorage.clear();
       });
-      await go('/stage');
+      await page.goto(base);
+      await page.locator('.stage-page').waitFor();
+      await page.getByRole('heading',{name:'むすぶケア',exact:true}).waitFor();
+      await page.getByText('いつもの気遣いを記録し、ケアチームが確認して、ねぎらいを届ける。').waitFor();
+      await audit('共通入口');
+      await page.getByRole('button',{name:'ホーム'}).click();
       await page.getByRole('button',{name:'写真で送る'}).click();
       await page.getByRole('button',{name:'ケアマネージャーに送る'}).waitFor();
       await audit('体験・未送信');
@@ -153,6 +159,7 @@ async function verify() {
         await page.getByRole('button',{name:'ねぎらいが届きました'}).waitFor({timeout:15000});
       }
       await audit('体験・判断後');
+      await page.goto(base+'/family');
       await page.evaluate(() => {
         localStorage.clear();
         sessionStorage.clear();
@@ -190,7 +197,8 @@ async function verify() {
       await page.getByText('拡大鏡を置いた人を確認する').click();
       await audit('支援した人の確認');
       await go('/family/thanks'); await page.locator('.demo-tools summary').click(); await page.locator('#person').selectOption('XF03');
-      await page.getByText('感謝 +1',{exact:true}).waitFor(); await audit('ねぎらい・受信');
+      await page.locator('.record-row').filter({hasText:/感謝\s*\+1/}).first().locator('summary').click();
+      await page.getByText(/感謝\s*\+1/).waitFor(); await audit('ねぎらい・受信');
       await go('/admin/points'); await audit('履歴表');
       await go('/admin/rules'); await audit('試算・支援保留');
       await page.locator('input[value=report]').check(); await audit('試算・報告見込み');

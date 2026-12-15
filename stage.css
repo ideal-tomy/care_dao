@@ -14,28 +14,32 @@
 .stage-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 12px;
   min-height: 52px;
-  padding: 8px 16px;
+  padding: 10px 16px;
   background: #fff;
   border-bottom: 1px solid #d7dee8;
 }
 
-.stage-bar a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 700;
-  text-decoration: none;
-  color: var(--text-action);
-  white-space: nowrap;
+.stage-title {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
 }
 
 .stage-bar h1 {
   margin: 0;
   font-size: 18px;
   font-weight: 750;
+  color: var(--text-body);
+}
+
+.stage-title p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.45;
   color: var(--text-body);
 }
 
@@ -667,8 +671,105 @@
   margin: 0 0 8px;
 }
 
-.stage-chat-mine {
+.stage-chat {
+  display: grid;
+  gap: 12px;
+}
+
+.stage-chat-row {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+
+.stage-chat-row.is-mine {
+  justify-items: end;
+}
+
+.stage-chat-meta {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-body);
+}
+
+.stage-chat-bubble {
+  max-width: 88%;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #d7dee8;
+  color: var(--text-body);
+}
+
+.stage-chat-row.is-mine .stage-chat-bubble {
   background: #e7f2ec;
+  border-color: #cfe0d6;
+}
+
+.stage-chat-bubble p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.stage-record-list {
+  display: grid;
+  gap: 0;
+}
+
+.stage-record-row {
+  border-bottom: 1px solid #e4ebf2;
+  padding: 0;
+}
+
+.stage-record-row summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  padding: 10px 2px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  color: var(--text-body);
+}
+
+.stage-record-row summary::-webkit-details-marker {
+  display: none;
+}
+
+.stage-record-row summary time {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--text-body);
+}
+
+.stage-record-row summary span {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text-body);
+}
+
+.stage-record-row[open] summary {
+  padding-bottom: 4px;
+}
+
+.stage-record-row > p {
+  margin: 0 0 10px;
+  padding-left: 2px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-body);
+}
+
+.empty-note {
+  margin: 8px 0;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.45;
+  color: var(--text-body);
 }
 
 .stage-admin > header {
